@@ -316,6 +316,20 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_SE,false)
 
+# Logging
+SPAMMY_LOG_TAGS := \
+    OplusTouchDaemon \
+    vendor.qti.bluetooth@1.1-wake_lock \
+    vendor.qti.bluetooth@1.1-ibs_handler \
+    IRIS_LOG_SERV_I7 \
+    SDM \
+    synaLib \
+    CwbService \
+    occe_create \
+    DisplayModeController \
+    StatsLog \
+    vendor.qti.vibrator
+
 # Tags that log at debug/info level many times a minute, but whose warnings
 # and errors are still worth keeping, so they are capped at W instead of S.
 CHATTY_LOG_TAGS := \
@@ -326,6 +340,7 @@ CHATTY_LOG_TAGS := \
 
 ifneq ($(TARGET_BUILD_VARIANT),eng)
 PRODUCT_VENDOR_PROPERTIES += \
+    $(foreach tag,$(SPAMMY_LOG_TAGS),log.tag.$(tag)=S) \
     $(foreach tag,$(CHATTY_LOG_TAGS),log.tag.$(tag)=W)
 endif
 # Media

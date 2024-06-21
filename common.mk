@@ -202,13 +202,6 @@ PRODUCT_COPY_FILES += \
     $(DISPLAY_HAL_DIR)/core/snapalloc/resources/ubwc_alignments.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/ubwc_alignments.json \
     $(DISPLAY_HAL_DIR)/core/snapalloc/resources/video_alignments.json:$(TARGET_COPY_OUT_VENDOR)/etc/display/video_alignments.json
 
-# Doze
-ifneq ($(TARGET_IS_TABLET),true)
-PRODUCT_PACKAGES += \
-    OplusDoze \
-    OplusDozeResCommon
-endif
-
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey \
@@ -618,7 +611,7 @@ $(call soong_config_set_bool,recovery,target_recovery_uses_qti_drm,true)
 $(call soong_config_set,oplus_sensors,uses_als_capture,true)
 
 PRODUCT_PACKAGES += \
-    android.hardware.sensors-service.multihal \
+    android.hardware.sensors-service.oplus-multihal \
     sensors.dynamic_sensor_hal \
     sensors.oplus \
     vendor.lineage.oplus_als.service

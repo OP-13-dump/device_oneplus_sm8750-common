@@ -6,6 +6,7 @@
 soong_namespace {
     imports: [
         "device/oneplus/dodge",
+        "hardware/qcom-caf/sm8750",
     ],
 }
 

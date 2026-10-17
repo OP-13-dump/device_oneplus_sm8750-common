@@ -623,6 +623,8 @@ PRODUCT_VENDOR_PROPERTIES += \
     vendor.powerhal.interaction.max=800 \
     vendor.powerhal.interaction.offset=100
 
+$(call soong_config_set,power_libperfmgr,mode_extension_lib,//hardware/oplus:power-ext-oplus)
+
 # QSPA
 PRODUCT_PACKAGES += \
     qspa_vendor.rc \

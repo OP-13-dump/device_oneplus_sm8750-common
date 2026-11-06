@@ -155,6 +155,9 @@ function configure_memory_parameters() {
 	echo 60 > /proc/sys/vm/swappiness
 	echo 0 > /proc/sys/vm/page-cluster
 
+	# Do not boost kswapd reclaim after fragmentation events
+	echo 0 > /proc/sys/vm/watermark_boost_factor
+
 	#Set per-app max kgsl reclaim limit and per shrinker call limit
 	if [ -f /sys/class/kgsl/kgsl/page_reclaim_per_call ]; then
 		echo 38400 > /sys/class/kgsl/kgsl/page_reclaim_per_call

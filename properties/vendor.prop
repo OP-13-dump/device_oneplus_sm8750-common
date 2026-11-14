@@ -272,3 +272,6 @@ wifi.aware.interface=wifi-aware0
 
 # Zygote
 zygote.critical_window.minute=10
+
+# Subsystem restart (all except ADSP)
+persist.vendor.ssr.restart_level=modem,cdsp,slpi,wlan,esoc0

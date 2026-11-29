@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13 (CPH2653_16.0.10.600(EX01)).
+## are from OnePlus 13 (CPH2649_17.0.1.202(EX01)).
 
 # ACDBs
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_4.2_enpuv5.pmd
@@ -14,6 +14,19 @@ vendor/lib64/libadsprpc.so
 vendor/lib64/libloadalgo_stub.so
 
 # ADSP modules
+odm/lib/rfsa/adsp/aiboost/signed/libQnnHtpV79Skel.so
+odm/lib/rfsa/adsp/aiboost/signed/libaiboostubwc_skel.so
+odm/lib/rfsa/adsp/capi_v3_oprec.so
+odm/lib/rfsa/adsp/libCalculator_skel.so
+odm/lib/rfsa/adsp/libQnnHtpV79.so
+odm/lib/rfsa/adsp/libQnnHtpV79Skel.so
+odm/lib/rfsa/adsp/libQnnSaver.so
+odm/lib/rfsa/adsp/libSuperRawPost_skel.so
+odm/lib/rfsa/adsp/libarc_gk_pt_hvx_skel.so
+odm/lib/rfsa/adsp/libarc_htp_driver_skel.so
+odm/lib/rfsa/adsp/libhvxFaceBeautyPre_skel.so
+odm/lib/rfsa/adsp/libktveffect.so
+odm/lib/rfsa/adsp/nlc_bgth_v1_5.so
 vendor/lib/rfsa/adsp/chre_qsh_shim.so
 vendor/lib/rfsa/adsp/libadsp_jpege_skel.so
 vendor/lib/rfsa/adsp/libdsp_streamer_binning.so
@@ -92,8 +105,8 @@ vendor/lib64/libbtnv.so
 vendor/lib64/libsoc_helper.so
 vendor/lib64/vendor.qti.hardware.bluetooth_sar-V1-ndk.so
 vendor/lib64/vendor.qti.hardware.bttpi-V3-ndk.so
-vendor/lib64/vendor.qti.hardware.fm-V1-ndk.so
-vendor/lib64/vendor.qti.hardware.fm@1.0.so
+vendor/lib64/vendor.qti.hardware.fm-V1-ndk.so:vendor/lib64/vendor.qti.hardware.fm-V1-ndk_vendor.so
+vendor/lib64/vendor.qti.hardware.fm@1.0.so:vendor/lib64/vendor.qti.hardware.fm@1.0_vendor.so
 
 # Bluetooth (A2DP)
 vendor/lib64/hw/android.hardware.bluetooth.audio-impl-qti.so
@@ -116,9 +129,10 @@ vendor/lib64/libsdsprpc.so
 vendor/etc/charger_fw_fstab.qti
 
 # Configstore
-vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore-service
-vendor/etc/init/vendor.qti.hardware.capabilityconfigstore-service.rc
-vendor/etc/vintf/manifest/vendor.qti.hardware.capabilityconfigstore-service.xml
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/bin/hw/vendor.qti.hardware.capabilityconfigstore-service|46a3a69a2f6e747e17c9dadb2a86e1889f4d7d95
+vendor/etc/init/vendor.qti.hardware.capabilityconfigstore-service.rc|cdf8b2ff791a3c4720d3034d8774aa63f91454e3
+vendor/etc/vintf/manifest/vendor.qti.hardware.capabilityconfigstore-service.xml|9674508adcecb50eff7875bb2cdf77d30539dd01
 vendor/lib64/hw/vendor.qti.hardware.capabilityconfigstore-impl.so
 vendor/lib64/vendor.qti.hardware.capabilityconfigstore-V1-ndk.so
 
@@ -134,10 +148,6 @@ vendor/etc/ssg/tz_whitelist.json
 vendor/lib64/libtaautoload.so
 
 # Diag
-system/lib64/vendor.qti.diaghal-V1-ndk.so
-system_ext/lib64/libdiag_system.so
-system_ext/lib64/libdiagatbparser_system.so
-system_ext/lib64/vendor.qti.diaghal@1.0.so
 vendor/bin/diag-router
 vendor/etc/init/vendor.qti.diag.rc
 vendor/etc/vintf/manifest/vendor.qti.diag.hal.service.xml
@@ -199,7 +209,18 @@ vendor/etc/display/DPU1240.xml
 vendor/etc/display/DPU12__.xml
 vendor/etc/display/DPU9__.xml
 vendor/etc/display/advanced_sf_offsets.xml
+vendor/etc/display/camera_alignments.json
+vendor/etc/display/cpu_alignments.json
+vendor/etc/display/default_alignments.json
+vendor/etc/display/display_alignments.json
+vendor/etc/display/formats.json
+vendor/etc/display/graphics_alignments.json
 vendor/etc/display/pipe_config_DPU11__.xml
+vendor/etc/display/ubwc_alignments.json
+vendor/etc/display/video_alignments.json
+
+# Display thermal frame rate limits
+vendor/etc/display/thermallevel_to_fps.xml
 
 # Display features
 odm/bin/hw/vendor.oplus.hardware.displaypanelfeature-service
@@ -281,6 +302,30 @@ vendor/lib64/libcv_common.so
 vendor/lib64/libeva.so
 vendor/lib64/libeva_util.so
 
+# EVA firmware
+vendor/firmware/evass.b00
+vendor/firmware/evass.b01
+vendor/firmware/evass.b02
+vendor/firmware/evass.b03
+vendor/firmware/evass.b04
+vendor/firmware/evass.b05
+vendor/firmware/evass.b06
+vendor/firmware/evass.b07
+vendor/firmware/evass.b08
+vendor/firmware/evass.b09
+vendor/firmware/evass.b10
+vendor/firmware/evass.b11
+vendor/firmware/evass.b12
+vendor/firmware/evass.b13
+vendor/firmware/evass.b14
+vendor/firmware/evass.b15
+vendor/firmware/evass.b16
+vendor/firmware/evass.b17
+vendor/firmware/evass.b18
+vendor/firmware/evass.b19
+vendor/firmware/evass.mbn
+vendor/firmware/evass.mdt
+
 # Face unlock
 odm/bin/hw/vendor.oplus.hardware.biometrics.face@1.0-service_uff
 odm/etc/init/vendor.oplus.hardware.biometrics.face@1.0-service.rc
@@ -320,7 +365,15 @@ vendor/lib64/libllvm-qcom.so
 vendor/lib64/libllvm-qgl.so
 vendor/lib64/libmapperutils.so
 
-# Graphics (GPU compute kernels)
+# Graphics (Adreno firmware)
+vendor/firmware/gen70900_aqe.fw
+vendor/firmware/gen70900_sqe.fw
+vendor/firmware/gen70900_zap.mbn
+vendor/firmware/gen80000_aqe.fw
+vendor/firmware/gen80000_gmu.bin
+vendor/firmware/gen80000_sqe.fw
+vendor/firmware/gen80000_zap.mbn
+vendor/firmware/gmu_gen70900.bin
 vendor/gpu/kbc/sequence_manifest.bin
 vendor/gpu/kbc/unified_kbcs_32.bin
 vendor/gpu/kbc/unified_kbcs_64.bin
@@ -357,10 +410,11 @@ system_ext/etc/horae/horae.conf
 system_ext/etc/init/horae.rc
 
 # Hotword Enrollment
+# Pinned to OOS16 CPH2649_11.A.01
 my_product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml:product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml
-my_product/framework/com.android.hotwordenrollment.common.util.jar:product/framework/com.android.hotwordenrollment.common.util.jar
-my_product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk:product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk
-my_product/priv-app/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk:product/priv-app/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk
+my_product/framework/com.android.hotwordenrollment.common.util.jar:product/framework/com.android.hotwordenrollment.common.util.jar|c10dd29bcfdfdce5efcfb3f9ddf2643c7099e4db
+my_product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk:product/priv-app/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND/HotwordEnrollmentXGoogleHEXAGON_WIDEBAND.apk|d04de713728641577f0bdd9430fa9fb4718c7f06
+my_product/priv-app/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk:product/priv-app/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND/HotwordEnrollmentYGoogleHEXAGON_WIDEBAND.apk|979f35482c659c89af1208811262c0ea98306641
 
 # Identity
 vendor/bin/hw/android.hardware.identity-service-qti
@@ -392,48 +446,50 @@ vendor/lib64/libqtikeymint.so
 vendor/lib64/libspcom.so
 
 # Media
+odm/etc/camera/media_profiles.xml:odm/etc/media_profiles_V1_0.xml
 odm/lib64/libc2filterplugin.so
 odm/lib64/libdolbydecoderprocessor.so
 odm/lib64/libdolbyeglcore.so
 odm/lib64/libdolbyencoderprocessor.so
-odm/lib64/libdolbyottcameracontrol.so
+odm/lib64/libdolbyottcameracontrol.so;MODULE_SUFFIX=_odm
 odm/lib64/libqcodec2_dolbydecoderfilter.so
 odm/lib64/libqcodec2_dolbyencoderfilter.so
-system_ext/lib64/libmmosal.so
-system_ext/lib64/libmmparser_lite.so
 vendor/bin/hw/qconfigservice
 vendor/bin/hw/vendor.qti.media.c2@1.0-service
-vendor/bin/hw/vendor.qti.media.c2audio@1.0-service
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/bin/hw/vendor.qti.media.c2audio@1.0-service|10a6aab4c6bda3fba905880b329518c2f7cfb50e
 vendor/bin/init.qti.media.sh
 vendor/etc/init/init.qti.media.rc
 vendor/etc/init/qconfig.rc
 vendor/etc/init/vendor.qti.media.c2@1.0-service.rc
-vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc|51841b9c67dd26b7fe82e24109f1e0a663a3e04a
 vendor/etc/media_sun/video_system_specs.json
-vendor/etc/media_tuna_v0/video_system_specs.json
 vendor/etc/seccomp_policy/codec2.vendor.base-arm64.policy
 vendor/etc/seccomp_policy/codec2.vendor.ext-arm64.policy
 vendor/etc/vintf/manifest/c2_manifest_vendor.xml
-vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml|abffb90162a6c67b02f98b079d8a29a8e5ad51e4
 vendor/etc/vintf/manifest/vendor.qti.hardware.qconfig-service.xml
 vendor/etc/media_codecs_performance_sun_vendor.xml:vendor/etc/media_codecs_performance_sun.xml;TRYSRCFIRST
-vendor/etc/media_codecs_performance_tuna_v0.xml
 vendor/etc/media_codecs_sun_vendor.xml:vendor/etc/media_codecs_sun.xml;TRYSRCFIRST
-vendor/etc/media_codecs_tuna_v0.xml
 vendor/lib64/libAlacSwDec.so
 vendor/lib64/libApeSwDec.so
-vendor/lib64/libEvrcSwCodec.so
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/lib64/libEvrcSwCodec.so|4e21435f39720937b9302ac9cab6370e26b3b5f4
 vendor/lib64/libFlacSwDec.so
-vendor/lib64/libQcelp13SwCodec.so
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/lib64/libQcelp13SwCodec.so|40e77d26806214c9bbc6a968fd704bacc38d8886
 vendor/lib64/libmmosal_vendor.so
-vendor/lib64/libqc2audio_base.so
-vendor/lib64/libqc2audio_basecodec.so
-vendor/lib64/libqc2audio_core.so
-vendor/lib64/libqc2audio_hooks.so
-vendor/lib64/libqc2audio_hwaudiocodec.so
-vendor/lib64/libqc2audio_platform.so
-vendor/lib64/libqc2audio_swaudiocodec.so
-vendor/lib64/libqc2audio_utils.so
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/lib64/libqc2audio_base.so|22c0752daa39c47c74b6cd25e0846345385278a6
+vendor/lib64/libqc2audio_basecodec.so|1c1916a31b9fdcb175ad438d97d1f78ec30354a4
+vendor/lib64/libqc2audio_core.so|0664946ca3765767a067bd701bdaf251a7c51ee0
+vendor/lib64/libqc2audio_hooks.so|62c3cb182b33a832b4fce2ce9f226324f3b7e138
+vendor/lib64/libqc2audio_hwaudiocodec.so|fb331358408524d3d4a9ead14c30bbaa739d3815
+vendor/lib64/libqc2audio_platform.so|990d6d6d811465cbb6456066439ef4027a8ee4bf
+vendor/lib64/libqc2audio_swaudiocodec.so|82ff7b3e09fb5b6528d3f023b464d8a278c49d49
+vendor/lib64/libqc2audio_utils.so|0a45543758347103c498fa3759d8e061e1cf1de8
 vendor/lib64/libqc2vppfilter.so
 vendor/lib64/libqcodec2_base.so
 vendor/lib64/libqcodec2_basecodec.so
@@ -452,7 +508,6 @@ vendor/lib64/qti.video.utils.videobufferlayout.so
 vendor/lib64/vendor.qti.hardware.qconfig-V1-ndk.so
 
 # Memory
-vendor/lib64/vendor.qti.memory.pasrmanager-V1-ndk.so
 
 # Misc
 odm/etc/init/init.oppo.reserve.rc
@@ -460,12 +515,42 @@ odm/etc/init/init.oppo.reserve.rc
 # Native public libraries
 vendor/etc/public.libraries.txt
 
+# Neural networks
+odm/lib64/aiboost/libQnnHtp.so;MODULE_SUFFIX=.aiboost
+odm/lib64/aiboost/libQnnHtpV79Stub.so;MODULE_SUFFIX=.aiboost
+odm/lib64/aiboost/libQnnSystem.so;MODULE_SUFFIX=.aiboost
+odm/lib64/aiframe/cdsp/signed/libQnnHtpV79Skel.so;MODULE_SUFFIX=.aiframe_signed
+odm/lib64/aiframe/cdsp/unsigned/libQnnHtpV79Skel.so;MODULE_SUFFIX=.aiframe_unsigned
+odm/lib64/aiframe/libQnnHtp.so;MODULE_SUFFIX=.aiframe
+odm/lib64/aiframe/libQnnHtpPrepare.so;MODULE_SUFFIX=.aiframe
+odm/lib64/aiframe/libQnnHtpV79Stub.so;MODULE_SUFFIX=.aiframe
+odm/lib64/aiframe/libQnnSystem.so;MODULE_SUFFIX=.aiframe
+odm/lib64/aiframe/libaiboost_qnn_external_delegate.so;FIX_SONAME
+odm/lib64/aiframe/libqcom_llm.so
+odm/lib64/aiframe/libtransformer_lite.so
+odm/lib64/libQnnCpu.so
+odm/lib64/libQnnGpu.so
+odm/lib64/libQnnHtp.so
+odm/lib64/libQnnHtpPrepare.so
+odm/lib64/libQnnHtpV79CalculatorStub.so
+odm/lib64/libQnnHtpV79Stub.so
+odm/lib64/libQnnSaver.so
+odm/lib64/libQnnSystem.so
+odm/lib64/libaiboost.so
+odm/lib64/libaiboost_llm.so
+odm/lib64/libaiboost_qnn_external_delegate_te.so;FIX_SONAME
+odm/lib64/libaiboost_qnn_sr.so
+odm/lib64/libaiboost_sr.so
+odm/lib64/libaiboost_te.so;FIX_SONAME
+odm/lib64/libaiboost_ubwc.so
+
 # OPLUS Charger
+# Pinned to CPH2649_11.A.01
 odm/bin/hw/gauged
-odm/bin/hw/vendor.oplus.hardware.charger-V11-service
+odm/bin/hw/vendor.oplus.hardware.charger-V11-service|bad8eb814c46ec2ee5374ec6024abd169a3f923b
 odm/bin/hw/wlschgd
-odm/etc/init/vendor.oplus.hardware.charger-V11-service.rc
-odm/etc/vintf/manifest/manifest_oplus_charger_aidl.xml
+odm/etc/init/vendor.oplus.hardware.charger-V11-service.rc|6d577cbc5135b6b48a9002dfbbaace085ba97b25
+odm/etc/vintf/manifest/manifest_oplus_charger_aidl.xml|cc3f721ac136c450330964f13e9a5c1c3f5517be
 odm/etc/charge.cfg
 odm/lib64/libGaiaClient_vnd.so
 
@@ -490,33 +575,100 @@ vendor/lib64/libperipheral_client.so
 
 # Performance
 vendor/bin/hw/vendor.qti.hardware.perf2-hal-service
+vendor/bin/hw/vendor.qti.hardware.servicetrackeraidl-service
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/bin/qsap_qapeservice|b3c3147fd74d17b79ceea35078005833244fedc4
+vendor/etc/init/vendor.qsap.qapeservice.rc|3f3230102529b8f29726c4c93ed0d8b68e845c6e
 vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc
+vendor/etc/init/vendor.qti.hardware.servicetrackeraidl-service.rc
+vendor/etc/lm/AppClassifierFeature.xml
+vendor/etc/lm/LightningLaunchesFeature.xml
+vendor/etc/lm/PreKillFeature.xml
+vendor/etc/lm/PrefAppsFeature.xml
+vendor/etc/lm/ProCompFeature.xml
+vendor/etc/lm/QAPE.xml
+vendor/etc/lm/QGPE.xml
+vendor/etc/lm/QGPEActionMap.xml
+vendor/etc/lm/SilkyScrollsFeature.xml
+vendor/etc/lm/prekill/prekill_2GB.data
+vendor/etc/lm/prekill/prekill_4GB.data
+vendor/etc/lm/prekill/prekill_6GB.data
+vendor/etc/perf/avcsysnodesconfigs.xml
 vendor/etc/perf/commonresourceconfigs.xml
 vendor/etc/perf/commonsysnodesconfigs.xml
+vendor/etc/perf/factorsconfig.xml
 vendor/etc/perf/perfboostsconfig.xml
+vendor/etc/perf/perfconfigstore.xml
+vendor/etc/perf/qapeboostsconfig.xml
+vendor/etc/perf/qapeconfigstore.xml
+vendor/etc/perf/qapegameconfig.txt
+vendor/etc/perf/targetavcsysnodesconfigs.xml
 vendor/etc/perf/targetconfig.xml
 vendor/etc/perf/targetresourceconfigs.xml
 vendor/etc/perf/targetsysnodesconfigs.xml
+vendor/etc/perf/testcommonresourceconfigs.xml
+vendor/etc/perf/testtargetresourceconfigs.xml
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/etc/seccomp_policy/qsap_qapeservice.policy|aeeddb708bbd2364026418402e9c9a285dccc305
 vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml
+vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml
+vendor/etc/vintf/manifest/vendor.qti.hardware.servicetrackeraidl-service.xml
+vendor/lib64/hw/vendor.qti.hardware.servicetrackeraidl-impl.so
+vendor/lib64/libapengine.so;DISABLE_CHECKELF
+vendor/lib64/libappclassifier.so
+vendor/lib64/liblearningmodule.so
+vendor/lib64/liblightninglaunches.so
+vendor/lib64/liblmthermallistner.so;DISABLE_CHECKELF
+vendor/lib64/liblmutils-ns.so
+vendor/lib64/libmemperfd.so
+vendor/lib64/libmeters-ns.so
+vendor/lib64/libmeters.so
 vendor/lib64/libperfconfig.so
+vendor/lib64/libperfdb.so
 vendor/lib64/libperfioctl.so
+vendor/lib64/libprefapps.so
+vendor/lib64/libprekill.so
+vendor/lib64/libprocomp.so
 vendor/lib64/libq-perflog.so
+vendor/lib64/libqape_oem_ext.so
+vendor/lib64/libqapesdk.so;DISABLE_CHECKELF
+vendor/lib64/libqti-appclassifier.so
+vendor/lib64/libqti-jankrescue.so
+vendor/lib64/libqti-lllite.so
 vendor/lib64/libqti-perfd-client.so
-vendor/lib64/libqti-perfd.so
+vendor/lib64/libqti-perfd.so;DISABLE_CHECKELF
+vendor/lib64/libqti-perfextn-intf.so
 vendor/lib64/libqti-qesdk-secure.so
 vendor/lib64/libqti-s3tf.so
 vendor/lib64/libqti-scenariod.so
 vendor/lib64/libqti-sslite.so
 vendor/lib64/libqti-util.so
-vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so
+vendor/lib64/libsilkyscrolls.so
+vendor/lib64/libskewknob.so
+vendor/lib64/vendor.qti.hardware.perf2-V1-ndk.so;MODULE_SUFFIX=_vendor
+vendor/lib64/vendor.qti.hardware.power.powermodule-V1-ndk.so
+vendor/lib64/vendor.qti.memory.pasrmanager-V1-ndk.so
+
+# Power optimization features
+vendor/etc/pwr/CameraPowerOptFeature.xml
+vendor/etc/pwr/GamePowerOptFeature.xml
+vendor/etc/pwr/OffScreenPowerOptFeature.xml
+vendor/etc/pwr/PSMPowerOptFeature.xml
+vendor/etc/pwr/PowerFeatureConfig.xml
+vendor/etc/pwr/VideoPowerOptFeature.xml
+vendor/bin/poweropt-service
+vendor/etc/init/poweropt-service.rc
+vendor/lib64/libaodoptfeature.so
+vendor/lib64/libcamerapoweroptfeature.so
+vendor/lib64/libgamepoweroptfeature.so
+vendor/lib64/liboffscreenpoweroptfeature.so
+vendor/lib64/libpowercallback.so
+vendor/lib64/libpowercore.so
+vendor/lib64/libpsmoptfeature.so
+vendor/lib64/libstandbyfeature.so
+vendor/lib64/libvideooptfeature.so
 
 # Power-off alarm
-vendor/bin/hw/vendor.qti.hardware.alarm-service
-vendor/bin/power_off_alarm
-vendor/etc/init/vendor.qti.hardware.alarm-service.rc
-vendor/etc/vintf/manifest/vendor.qti.hardware.alarm.xml
-vendor/lib64/hw/vendor.qti.hardware.alarm-impl.so
-vendor/lib64/vendor.qti.hardware.alarm-V1-ndk.so
 
 # QCC
 system_ext/app/QCC/QCC.apk
@@ -536,7 +688,8 @@ system_ext/lib64/vendor.qti.qccsyshal_aidl-halimpl.so
 system_ext/lib64/vendor.qti.qccvndhal_aidl-V1-ndk.so
 vendor/bin/qcc-vendor
 vendor/etc/init/init.qccvendor.rc
-vendor/etc/vintf/manifest/vendor.qti.qccvndhal_aidl-service.xml
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/etc/vintf/manifest/vendor.qti.qccvndhal_aidl-service.xml|d92ff9bea5a3803104272924440bfe98fa4a4a9f
 vendor/lib64/libqcc_file_agent.so
 vendor/lib64/libqcc_sdk.so
 vendor/lib64/vendor.qti.qccsyshal_aidl-V1-ndk.so;MODULE_SUFFIX=_vendor
@@ -548,13 +701,15 @@ vendor/bin/init.qti.qcv.sh
 vendor/etc/init/init.qti.qcv.rc
 
 # QESDK
-vendor/bin/qesdk-manager
-vendor/bin/snapdragon_services
-vendor/etc/init/qesdk-manager.rc
-vendor/etc/init/snapdragon_services.rc
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/bin/qesdk-manager|83692e65729b1531f523c0d0271b3b350c8aef09
+vendor/bin/snapdragon_services|1e217ab88bbe878bd8e0fe53d64958e2c83f9922
+vendor/etc/init/qesdk-manager.rc|d18ce013771aafaefca955fb6e5d10c2004b9990
+vendor/etc/init/snapdragon_services.rc|c7e2edf91f0a2b4f8f7021dc8e4ead4acbd68635
 vendor/etc/seccomp_policy/qesdk.policy
-vendor/etc/vintf/manifest/qesdk-manager.xml
-vendor/etc/vintf/manifest/snapdragon_services.xml
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/etc/vintf/manifest/qesdk-manager.xml|744a280528294e8cca527b8a50c4889d4e3b4a22
+vendor/etc/vintf/manifest/snapdragon_services.xml|7cc9d53ba93adf641dc96983c6fb4315a7eb5077
 vendor/lib64/libqesdk2_0.so
 vendor/lib64/libqesdk_manager.so
 vendor/lib64/libqesdoem_query_sys.so
@@ -565,8 +720,9 @@ vendor/lib64/vendor.qti.qesdhal@1.2.so
 vendor/lib64/vendor.qti.qesdhal@1.3.so
 vendor/lib64/vendor.qti.qesdhalaidl-V2-ndk.so
 vendor/lib64/vendor.qti.qesdsys-V4-ndk.so
-vendor/lib64/vendor.qti.snapdragonServices-V1-ndk.so
-vendor/lib64/vendor.qti.snapdragonServices.qape-V1-ndk.so
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/lib64/vendor.qti.snapdragonServices-V1-ndk.so|eb11105b99caa5ad5b78f1746122ba38829991ed
+vendor/lib64/vendor.qti.snapdragonServices.qape-V1-ndk.so|2a6e7d27efaa9d35528298b8bd3364af4b99bf57
 
 # QMI
 system/etc/sysconfig/qti_whitelist.xml
@@ -607,7 +763,7 @@ vendor/etc/init/vendor.qti.qspmhal-service.rc
 vendor/etc/seccomp_policy/qspm.policy
 vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml
 vendor/lib64/libqspm-mem-utils-vendor.so
-vendor/lib64/vendor.qti.qspmhal-V1-ndk.so
+vendor/lib64/vendor.qti.qspmhal-V1-ndk.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.qti.qspmhal-impl.so
 
 # QSEECOM
@@ -649,11 +805,10 @@ vendor/lib64/libminkdescriptor.so
 vendor/lib64/libminkipcbinder_vendor.so
 vendor/lib64/libminksocket_vendor.so
 vendor/lib64/libqcbor.so
-vendor/lib64/vendor.qti.hardware.minkipcbinder-V1-ndk.so
+vendor/lib64/vendor.qti.hardware.minkipcbinder-V1-ndk.so;MODULE_SUFFIX=_vendor
 
 # Sensors
 odm/bin/hw/vendor-oplus-hardware-oplusSensor-V1-service
-odm/bin/oplus_sensor_fb
 odm/etc/init/init.oplus.sensor.rc
 odm/etc/init/vendor-oplus-hardware-oplusSensor-V1-service.rc
 odm/etc/vintf/manifest/manifest_oplusSensor_aidl.xml
@@ -661,18 +816,21 @@ odm/lib64/liboplus_service.so
 vendor/bin/hw/vendor.qti.hardware.sensorscalibrate-service
 vendor/bin/init.qcom.sensors.sh
 vendor/bin/qsap_dcfd
-vendor/bin/qsap_sensors
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/bin/qsap_sensors|3e86c3ea383b77fc0fc89337400b7ebbffb97e84
 vendor/bin/sensors.qti
 vendor/bin/sscrpcd
 vendor/etc/init/dcfd.rc
 vendor/etc/init/init.vendor.sensors.rc
-vendor/etc/init/vendor.qsap.sensors.rc
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/etc/init/vendor.qsap.sensors.rc|65a1095ce3c72d712afef27fd54f587110a7dec0
 vendor/etc/init/vendor.qti.hardware.sensorscalibrate-service.rc
 vendor/etc/init/vendor.sensors.qti.rc
 vendor/etc/init/vendor.sensors.sscrpcd.rc
 vendor/etc/permissions/vendor-qti-hardware-sensorscalibrate.xml
 vendor/etc/seccomp_policy/qsap_dcfd.policy
-vendor/etc/seccomp_policy/qsap_sensors.policy
+# Pinned to CPH2649_17.0.0.102(EX01)
+vendor/etc/seccomp_policy/qsap_sensors.policy|8fcd82551b6a9445d9c9b04d9a45c306c55d30e4
 vendor/etc/vintf/manifest/vendor.qti.hardware.sensorscalibrate.xml
 vendor/lib64/libDcfHalFramework.so
 vendor/lib64/libDcfHalLogger.so
@@ -773,6 +931,9 @@ vendor/etc/sensors/config/sns_wrist_pedo.json
 vendor/etc/sensors/sns_odp_config
 vendor/etc/sensors/sns_reg_config
 
+# SSR
+vendor/bin/ssr_setup
+
 # Synx
 vendor/lib64/libos.so
 vendor/lib64/libsynx.so
@@ -785,7 +946,6 @@ vendor/etc/init/vendor.qti.tftp.rc
 # Thermal engine
 vendor/bin/thermal-engine-v2
 vendor/etc/init/init_thermal-engine-v2.rc
-vendor/lib64/liblmthermallistner.so
 vendor/lib64/libthermalclient.so
 
 # Time services
@@ -815,10 +975,16 @@ vendor/lib64/libvpphvx.so
 vendor/lib64/libvppimmotion.so
 vendor/lib64/libvpplibrary.so
 vendor/lib64/libvpptestutils.so
-vendor/lib64/vendor.qti.hardware.vpp-V1-ndk.so
+vendor/lib64/vendor.qti.hardware.vpp-V1-ndk.so;MODULE_SUFFIX=_vendor
 vendor/lib64/vendor.qti.hardware.vpp@1.1.so
 vendor/lib64/vendor.qti.hardware.vpp@1.2.so
 vendor/lib64/vendor.qti.hardware.vpp@1.3.so
+
+# VPU firmware
+vendor/firmware/vpu33_4v.mbn
+vendor/firmware/vpu33_4v_unsigned.mbn
+vendor/firmware/vpu35_4v.mbn
+vendor/firmware/vpu35_4v_unsigned.mbn
 
 # Widevine DRM
 vendor/apex/com.google.android.widevine.nonupdatable.apex
@@ -828,43 +994,15 @@ vendor/lib64/liboemcrypto.so
 vendor/lib64/libtrustedapploader.so
 
 # WiFi
+vendor/bin/cnss-daemon:vendor/bin/cnss-daemon-oplus
 odm/bin/init.oplus.wifi.sh
 odm/etc/init/hw/init.oplus.wifi.rc
-vendor/bin/cnss-daemon
 vendor/etc/init/init.vendor.wlan.rc
 vendor/etc/wifi/p2p_supplicant_overlay.conf
 vendor/etc/wifi/vendor_cmd.xml
 vendor/etc/wifi/wpa_supplicant_overlay.conf
 
 # WiFi Display (system) - from marvel_g A171WEH.20
-system/framework/WfdCommon.jar;BOOT_JAR|27251f8421652af8abffb1f3fd9449fe0ec64ee5|6d1f1d953c48a414e978263256e2ed3aec1580b7
-system_ext/bin/wfdservice64|6b738758fe3d21d6d53d3fb522e1321b54592fa9
-system_ext/etc/init/wfdservice.rc|907def8565d8f91f531ca7dfad880af05d540b0c
-system_ext/etc/permissions/wfd-system-ext-privapp-permissions-qti.xml|6669d5ee462c981663b8ac573d84d334e4eed96c
-system_ext/etc/seccomp_policy/wfdservice64.policy|1e331272649395423b11c575892e0bdc9433b820
-system_ext/etc/wfdconfigsink.xml|7bbf8092ff574be7ed951b1a4026471f51e4b6f5
-system_ext/lib64/libmmrtpdecoder.so|51c486b525879c1239062f0fa6b591c3e0abaaa0
-system_ext/lib64/libmmrtpencoder.so|946d85b6b852ee95e17b40b00c4c85ebfa72c85c
-system_ext/lib64/libwfdavenhancements.so|e5a06c6ea07c0cd4ebb73b030b87bf5e51a553e3
-system_ext/lib64/libwfdclient.so|ae443c8657e680558cce30039409cee1e6ab5505
-system_ext/lib64/libwfdcommonutils.so|27c411978b486ccc075862fa2eff450990b9d47a
-system_ext/lib64/libwfdconfigutils.so|d05d03298caf2e233c69689cf1fed0dd19a02be1
-system_ext/lib64/libwfddisplayconfig.so|2717202736b678390be7518ce6f69a63079e4217
-system_ext/lib64/libwfdmminterface.so|b560306dbc7b2bffb734c8eb6439dd3721f75c12
-system_ext/lib64/libwfdmmsink.so|a250fd4085ec04345db8067f11962f57c3b166f0
-system_ext/lib64/libwfdmmsrc_system.so|69e08746a9557ee5fba3e02a8170032db0fa0105
-system_ext/lib64/libwfdnative.so;SYMLINK=system_ext/priv-app/WfdService/lib/arm64/libwfdnative.so|923acb22f26dc3aab5115cf685a161611e43c018
-system_ext/lib64/libwfdrtsp.so|14eec96c4fa615096c473d5a269ba315a53cfd00
-system_ext/lib64/libwfdservice.so|429839b831a8b16fb858179241dc6183c50bdf13|54624fd8c8ef2932e71c4b3ce176fb712e884f5a
-system_ext/lib64/libwfdsinksm.so|e714120166d6480ada0b629ddd73c499c73c55a2
-system_ext/lib64/libwfduibcinterface.so|62a596c93efa57bdc79b078d74a3ccf4d19d1f58
-system_ext/lib64/libwfduibcsink.so|a6fc5d0245e23648812a535f7338d562c9317f09
-system_ext/lib64/libwfduibcsinkinterface.so|2db07ec7a9a6206d2782439e247b35fbe62a550f
-system_ext/lib64/libwfduibcsrc.so|ac3e0988fb5c36c6c4561f04e0e5d53d7de2ad76
-system_ext/lib64/libwfduibcsrcinterface.so|d19e9b5c35f61cc696a9c999dce6eb11d781bd8c
-system_ext/lib64/vendor.qti.hardware.wifidisplaysession@1.0.so|7b3051498476202797fce711a6dcc42ae6a7b8ea
-system_ext/lib64/vendor.qti.hardware.wifidisplaysession_aidl-V2-ndk.so|b2f864d6ae621758bef6f4081af353e2e11e04d8
-system_ext/priv-app/WfdService/WfdService.apk|7d7e4ce1ec07338f1d2abf39035a8f44714a4a40
 
 # WiFi Display (vendor)
 vendor/bin/wfdhdcphalservice

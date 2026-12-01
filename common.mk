@@ -806,3 +806,7 @@ PRODUCT_PACKAGES += \
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm8750-common/sm8750-common-vendor.mk)
+
+# Google Cross-Device Services
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/sysconfig/cds-feature-support.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/cds-feature-support.xml

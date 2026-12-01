@@ -597,10 +597,13 @@ PRODUCT_PACKAGES += \
 $(call soong_config_set_bool,recovery,target_recovery_uses_qti_drm,true)
 
 # Sensors
+$(call soong_config_set,oplus_sensors,uses_als_capture,true)
+
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
     sensors.dynamic_sensor_hal \
-    sensors.oplus
+    sensors.oplus \
+    vendor.lineage.oplus_als.service
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sensors/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf
@@ -732,3 +735,13 @@ PRODUCT_PACKAGES += \
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm8750-common/sm8750-common-vendor.mk)
+<<<<<<< HEAD
+=======
+
+# Oplus camera extension.
+PRODUCT_PACKAGES += camera_extension.ko
+
+# Google Cross-Device Services
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/sysconfig/cds-feature-support.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/cds-feature-support.xml
+>>>>>>> e7b7a07 (sm8750-common: Declare Google Cross-Device Services support)

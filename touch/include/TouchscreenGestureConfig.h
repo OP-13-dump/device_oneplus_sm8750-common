@@ -16,7 +16,7 @@ const int TouchscreenGesture::kSupportedGestures = makeBitField(
         kGestureUpVee, kGestureDownVee, kGestureLeftVee, kGestureRightVee,
         kGestureCircle, kGestureDoubleSwipe,
         kGestureLeftToRight, kGestureRightToLeft, kGestureUpToDown, kGestureDownToUp,
-        kGestureM, kGestureW, kGestureSingleTap, kGestureHeart);
+        kGestureM, kGestureW, kGestureHeart);
 
 }  // namespace touch
 }  // namespace lineage

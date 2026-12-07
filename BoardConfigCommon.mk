@@ -277,7 +277,7 @@ SOONG_CONFIG_libui += legacy_graphicbuffer_abi
 SOONG_CONFIG_libui_legacy_graphicbuffer_abi := true
 
 # Power
-TARGET_POWERHAL_MODE_EXT_LIB := power-ext-oplus
+TARGET_POWERHAL_MODE_EXT_LIB := libpower_ext_sm8750
 
 # UFS
 SOONG_CONFIG_NAMESPACES += ufsbsg

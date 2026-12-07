@@ -1,0 +1,43 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+rust_ffi_static {
+    name: "libpower_ext_rs_sm8750",
+    crate_name: "power_ext_rs_sm8750",
+    vendor: true,
+    srcs: ["power_mode.rs"],
+    rustlibs: [
+        "android.hardware.power-V6-rust",
+        "liblog_rust",
+    ],
+}
+
+cc_library_static {
+    name: "libpower_ext_sm8750",
+    defaults: ["android.hardware.power-ndk_shared"],
+    vendor: true,
+    srcs: [
+        "power-ext-bridge.cpp",
+        "screen-notify.cpp",
+    ],
+    cppflags: select(soong_config_variable("power_libperfmgr", "mode_extension_lib"), {
+        any: ["-DLIBPERFMGR_EXT"],
+        default: [],
+    }),
+    header_libs: [
+        "//hardware/oplus:vendor.oplus.hardware.touch-headers",
+    ],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+    ],
+    whole_static_libs: [
+        "libpower_ext_rs_sm8750",
+        "//hardware/oplus:vendor.oplus.hardware.charger-V1-ndk",
+        "//hardware/oplus:vendor.oplus.hardware.subsys-V5-ndk",
+        "//hardware/oplus:vendor.oplus.hardware.subsys_radio-V9-ndk",
+        "//hardware/oplus:vendor.oplus.hardware.touch-V2-ndk",
+    ],
+}

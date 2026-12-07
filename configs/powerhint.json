@@ -18,7 +18,7 @@
       "Values": [
         "3532800",
         "1363200",
-        "748800",
+        "960000",
         "384000"
       ],
       "DefaultIndex": 3,
@@ -40,9 +40,10 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us",
       "Values": [
         "20000",
-        "2000"
+        "2000",
+        "0"
       ],
-      "DefaultIndex": 1,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -52,7 +53,7 @@
         "0",
         "1"
       ],
-      "DefaultIndex": 1,
+      "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
@@ -104,9 +105,10 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/walt/down_rate_limit_us",
       "Values": [
         "10000",
-        "2000"
+        "2000",
+        "0"
       ],
-      "DefaultIndex": 1,
+      "DefaultIndex": 2,
       "ResetOnInit": true
     },
     {
@@ -116,7 +118,7 @@
         "0",
         "1"
       ],
-      "DefaultIndex": 1,
+      "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
@@ -241,6 +243,7 @@
       "Path": "/proc/sys/walt/input_boost/input_boost_ms",
       "Values": [
         "0",
+        "80",
         "250"
       ],
       "DefaultIndex": 1,
@@ -505,7 +508,7 @@
       "PowerHint": "INTERACTION",
       "Node": "SchedBusyHystNs",
       "Duration": 0,
-      "Value": "3000000"
+      "Value": "15000000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -521,26 +524,26 @@
     {
       "PowerHint": "INTERACTION_FLOORS",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 150,
-      "Value": "748800"
+      "Duration": 120,
+      "Value": "960000"
     },
     {
       "PowerHint": "INTERACTION_FLOORS",
       "Node": "CPUBWMinFreq",
-      "Duration": 150,
-      "Value": "1353000"
+      "Duration": 120,
+      "Value": "1555000"
     },
     {
       "PowerHint": "INTERACTION_FLOORS",
       "Node": "LLCCBWMinFreq",
-      "Duration": 150,
-      "Value": "533000"
+      "Duration": 120,
+      "Value": "600000"
     },
     {
       "PowerHint": "INTERACTION_FLOORS",
       "Node": "GPUMinFreq",
-      "Duration": 150,
-      "Value": "342000000"
+      "Duration": 120,
+      "Value": "160000000"
     },
     {
       "PowerHint": "INTERACTIVE",
@@ -552,7 +555,7 @@
       "PowerHint": "INTERACTIVE",
       "Node": "CPULittleClusterDownRateLimit",
       "Duration": 0,
-      "Value": "2000"
+      "Value": "0"
     },
     {
       "PowerHint": "INTERACTIVE",
@@ -564,7 +567,7 @@
       "PowerHint": "INTERACTIVE",
       "Node": "CPUBigClusterDownRateLimit",
       "Duration": 0,
-      "Value": "2000"
+      "Value": "0"
     },
     {
       "PowerHint": "INTERACTIVE",
@@ -581,62 +584,62 @@
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBigClusterMinFreq",
-      "Duration": 1500,
-      "Value": "1689600"
+      "Duration": 500,
+      "Value": "1017600"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPULittleClusterMinFreq",
-      "Duration": 1500,
+      "Duration": 500,
       "Value": "1363200"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "UclampTAMin",
-      "Duration": 1500,
-      "Value": "50"
+      "Duration": 500,
+      "Value": "30"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "UclampFGMin",
-      "Duration": 1500,
-      "Value": "50"
+      "Duration": 500,
+      "Value": "30"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "LLCCBWHystTriggerCount",
-      "Duration": 1500,
+      "Duration": 500,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "LLCCBWHystLength",
-      "Duration": 1500,
+      "Duration": 500,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "LLCCBWHistMemory",
-      "Duration": 1500,
+      "Duration": 500,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "CPUBWMinFreq",
-      "Duration": 1500,
+      "Duration": 500,
       "Value": "3187000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "LLCCBWMinFreq",
-      "Duration": 1500,
+      "Duration": 500,
       "Value": "1066000"
     },
     {
       "PowerHint": "LAUNCH",
       "Node": "GPUIdleTimer",
-      "Duration": 1500,
-      "Value": "10000"
+      "Duration": 500,
+      "Value": "80"
     },
     {
       "PowerHint": "GAME_LOADING",
@@ -723,6 +726,12 @@
       "Value": "1"
     },
     {
+      "PowerHint": "DISPLAY_UPDATE_IMMINENT",
+      "Node": "GPUMinFreq",
+      "Duration": 50,
+      "Value": "160000000"
+    },
+    {
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "PowerHALRenderingState",
       "Duration": 0,
@@ -733,6 +742,18 @@
       "Node": "GPUMinFreq",
       "Duration": 0,
       "Value": "342000000"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "CPUBWMinFreq",
+      "Duration": 0,
+      "Value": "547000"
+    },
+    {
+      "PowerHint": "EXPENSIVE_RENDERING",
+      "Node": "LLCCBWMinFreq",
+      "Duration": 0,
+      "Value": "350000"
     },
     {
       "PowerHint": "GAME",
@@ -1058,10 +1079,10 @@
       "SamplingWindow_I": 0,
       "SamplingWindow_D": 1,
       "UclampMin_On": true,
-      "UclampMin_Init": 128,
-      "UclampMin_LoadUp": 512,
-      "UclampMin_LoadReset": 128,
-      "UclampMin_High": 512,
+      "UclampMin_Init": 48,
+      "UclampMin_LoadUp": 192,
+      "UclampMin_LoadReset": 48,
+      "UclampMin_High": 256,
       "UclampMin_Low": 0,
       "ReportingRateLimitNs": 8333333,
       "TargetTimeFactor": 1.0,
@@ -1070,8 +1091,8 @@
     {
       "Name": "ADPF_SF",
       "PID_On": true,
-      "PID_Po": 4.0,
-      "PID_Pu": 2.0,
+      "PID_Po": 2.5,
+      "PID_Pu": 1.5,
       "PID_I": 0.001,
       "PID_I_Init": 200,
       "PID_I_High": 512,
@@ -1082,10 +1103,10 @@
       "SamplingWindow_I": 0,
       "SamplingWindow_D": 1,
       "UclampMin_On": true,
-      "UclampMin_Init": 160,
-      "UclampMin_LoadUp": 512,
-      "UclampMin_LoadReset": 160,
-      "UclampMin_High": 512,
+      "UclampMin_Init": 48,
+      "UclampMin_LoadUp": 192,
+      "UclampMin_LoadReset": 48,
+      "UclampMin_High": 256,
       "UclampMin_Low": 0,
       "ReportingRateLimitNs": 8333333,
       "TargetTimeFactor": 1.0,
@@ -1106,10 +1127,10 @@
       "SamplingWindow_I": 0,
       "SamplingWindow_D": 1,
       "UclampMin_On": true,
-      "UclampMin_Init": 128,
-      "UclampMin_LoadUp": 512,
-      "UclampMin_LoadReset": 128,
-      "UclampMin_High": 512,
+      "UclampMin_Init": 48,
+      "UclampMin_LoadUp": 192,
+      "UclampMin_LoadReset": 48,
+      "UclampMin_High": 256,
       "UclampMin_Low": 0,
       "ReportingRateLimitNs": 8333333,
       "TargetTimeFactor": 1.0,

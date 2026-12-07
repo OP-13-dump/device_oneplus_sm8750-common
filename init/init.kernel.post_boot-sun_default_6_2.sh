@@ -126,13 +126,13 @@ if [ -d /proc/sys/walt ]; then
 
 	# configure input boost settings
 	# cpu0 only: boosting cpu1 as well just doubles cluster0 energy for
-	# the same OPP. 250 ms covers a tap without riding a fling.
+	# the same OPP. 80 ms covers initial touch without riding a fling.
 	if [ $rev == "1.0" ] || [ $rev == "1.1" ]; then
 		echo 864000 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
 	else
 		echo 1363200 0 0 0 0 0 0 0 > /proc/sys/walt/input_boost/input_boost_freq
 	fi
-	echo 250 > /proc/sys/walt/input_boost/input_boost_ms
+	echo 80 > /proc/sys/walt/input_boost/input_boost_ms
 
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
@@ -142,8 +142,11 @@ if [ -d /proc/sys/walt ]; then
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy6/walt/down_rate_limit_us
 	echo 0 > /sys/devices/system/cpu/cpufreq/policy6/walt/up_rate_limit_us
 
-	echo 1 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
-	echo 1 > /sys/devices/system/cpu/cpufreq/policy6/walt/pl
+	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
+	echo 0 > /sys/devices/system/cpu/cpufreq/policy6/walt/pl
+
+	echo 95 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_load
+	echo 98 > /sys/devices/system/cpu/cpufreq/policy6/walt/hispeed_load
 
 	# 1344000/2380800 are not sun OPPs. Cluster0 1363 is the real step
 	# the old 1344 was clamping to (launcher drawer needs it). Primes

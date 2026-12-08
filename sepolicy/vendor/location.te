@@ -1,0 +1,12 @@
+# izat.conf has loc_launcher (vendor_location) start lowi-server and
+# xtra-daemon, as on stock. The sm8750 QCOM policy only gives them
+# init_daemon_domain, so without these transitions the exec is denied
+# (execute_no_trans) and neither daemon runs: no XTRA assistance data for
+# GNSS and no LOWI Wi-Fi location. Stock vendor policy has both.
+domain_auto_trans(vendor_location, vendor_location_lowi_server_exec, vendor_location_lowi_server)
+domain_auto_trans(vendor_location, vendor_location_xtra_daemon_exec, vendor_location_xtra_daemon)
+
+# The daemons inherit loc_launcher's sockets and need them; domain_trans
+# does not grant fd use back to the parent. Stock grants both.
+allow vendor_location_lowi_server vendor_location:fd use;
+allow vendor_location_xtra_daemon vendor_location:fd use;

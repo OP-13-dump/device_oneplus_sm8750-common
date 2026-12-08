@@ -340,6 +340,7 @@ SPAMMY_LOG_TAGS := \
     CwbService \
     DataDispatcher \
     DcFcMgr \
+    Diag_Lib \
     DisplayModeController \
     DMC-ApmService \
     DMC-Core \
@@ -515,9 +516,17 @@ SPAMMY_LOG_TAGS := \
     VPUD \
     WatermarkFileOperator
 
+# Tags that log at debug/info level many times a minute, but whose warnings
+# and errors are still worth keeping, so they are capped at W instead of S.
+CHATTY_LOG_TAGS := \
+    BackgroundInstallControlService \
+    BatteryChargeControl \
+    charge_time
+
 ifneq ($(TARGET_BUILD_VARIANT),eng)
 PRODUCT_VENDOR_PROPERTIES += \
-    $(foreach tag,$(SPAMMY_LOG_TAGS),log.tag.$(tag)=S)
+    $(foreach tag,$(SPAMMY_LOG_TAGS),log.tag.$(tag)=S) \
+    $(foreach tag,$(CHATTY_LOG_TAGS),log.tag.$(tag)=W)
 endif
 
 # Media

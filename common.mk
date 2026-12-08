@@ -521,7 +521,8 @@ SPAMMY_LOG_TAGS := \
 CHATTY_LOG_TAGS := \
     BackgroundInstallControlService \
     BatteryChargeControl \
-    charge_time
+    charge_time \
+    RequestManager
 
 ifneq ($(TARGET_BUILD_VARIANT),eng)
 PRODUCT_VENDOR_PROPERTIES += \

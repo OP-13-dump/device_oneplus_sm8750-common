@@ -312,7 +312,8 @@ $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_SE,false)
 CHATTY_LOG_TAGS := \
     BackgroundInstallControlService \
     BatteryChargeControl \
-    charge_time
+    charge_time \
+    RequestManager
 
 ifneq ($(TARGET_BUILD_VARIANT),eng)
 PRODUCT_VENDOR_PROPERTIES += \

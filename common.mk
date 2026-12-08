@@ -307,6 +307,17 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_SE,false)
 
+# Tags that log at debug/info level many times a minute, but whose warnings
+# and errors are still worth keeping, so they are capped at W instead of S.
+CHATTY_LOG_TAGS := \
+    BackgroundInstallControlService \
+    BatteryChargeControl \
+    charge_time
+
+ifneq ($(TARGET_BUILD_VARIANT),eng)
+PRODUCT_VENDOR_PROPERTIES += \
+    $(foreach tag,$(CHATTY_LOG_TAGS),log.tag.$(tag)=W)
+endif
 # Media
 PRODUCT_COPY_FILES += \
     $(AUDIO_HAL_DIR)/configs/common/codec2/media_codecs_c2_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2_audio.xml \

@@ -400,9 +400,6 @@ case "$target" in
     "holi")
         setprop vendor.media.target_variant "_holi"
         ;;
-    "sun")
-        setprop vendor.display.supports_background_blur 1
-        ;;
 esac
 
 baseband=`getprop ro.baseband`

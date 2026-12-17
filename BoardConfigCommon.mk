@@ -92,87 +92,74 @@ BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image
 
-TARGET_KERNEL_SOURCE := kernel/oneplus/sm8750
+# Kernel: android16-6.12, built inline from the kernel_platform layout of
+# kernel_build_script 6.12 (cloned by vendorsetup.sh under SM8750_KP).
+# common is the GKI kernel; soc-repo, the Qualcomm drivers, joins its Kconfig
+# through KCONFIG_EXT_PREFIX and builds as one external module tree. The
+# sm8750-modules Kbuild files are generated from Kleaf's DDK build
+# (scripts/inline/gen_kbuild.py); modules.list keeps them in dependency order.
+SM8750_KP := kernel/oneplus/sm8750-612
+SM8750_KERNEL_PLATFORM := $(SM8750_KP)/kernel_platform
+SM8750_MODULES := $(SM8750_KP)/vendor/oplus/sm8750-modules
 
-TARGET_KERNEL_ADDITIONAL_FLAGS := CONFIG_OPLUS_DEVICE_DTBS=y
+TARGET_KERNEL_SOURCE := $(SM8750_KERNEL_PLATFORM)/common
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
-    vendor/sun_perf.config \
-    vendor/oplus/sun_perf.config
+    vendor/sun_perf_inline.config
+
+# Rust (ashmem, binder) needs a clang at least as new as rustc's LLVM for LTO.
+# BINDGEN must be a plain path (Kconfig checks it with command -v); make
+# exports LIBCLANG_PATH from its command line, so bindgen loads this clang's
+# libclang rather than the host's.
+TARGET_KERNEL_CLANG_VERSION := r563880
+# Recursive: BUILD_TOP is only set later, by vendor/lineage BoardConfigKernel.mk.
+TARGET_KERNEL_ADDITIONAL_FLAGS = \
+    KCONFIG_EXT_PREFIX=../soc-repo/ \
+    KBUILD_INTREE_MODULES_LIST=$(BUILD_TOP)/$(SM8750_KERNEL_PLATFORM)/soc-repo/modules-lists/modules.list.gki.sun \
+    KCFLAGS=-D__ANDROID_COMMON_KERNEL__ \
+    RUSTC=$(BUILD_TOP)/prebuilts/rust/linux-x86/1.88.0/bin/rustc \
+    BINDGEN=$(BUILD_TOP)/prebuilts/clang-tools/linux-x86/bin/bindgen \
+    LIBCLANG_PATH=$(BUILD_TOP)/prebuilts/clang/host/linux-x86/clang-$(TARGET_KERNEL_CLANG_VERSION)/lib
+
+TARGET_KERNEL_EXT_MODULE_ROOT := $(SM8750_KP)
+TARGET_KERNEL_EXT_MODULES := \
+    kernel_platform/soc-repo:kbuild \
+    $(addprefix vendor/oplus/sm8750-modules/,$(addsuffix :kbuild, \
+        $(shell sed 's/#.*$$//;/^$$/d' $(SM8750_MODULES)/scripts/inline/modules.list)))
+
+# Built, but not shipped:
+# - qti-battery-charger and video export the same symbols as oplus_chg_v2 and
+#   msm_video. Shipping them lets depmod resolve camera, flash LEDs and haptics
+#   to qti-battery-charger, which then blocks oplus_chg_v2 from loading (no
+#   battery). The ROM uses neither.
+# - qcom_smmu_v2_v3_dispatcher and virtio_block: soc-repo builds them, Kleaf
+#   does not ship them.
+TARGET_KERNEL_MODULES_EXCLUDE := \
+    qcom_smmu_v2_v3_dispatcher.ko \
+    qti-battery-charger.ko \
+    video.ko \
+    virtio_block.ko
 
 # Kernel modules
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell sed 's/#.*$$//;/^$$/d' $(COMMON_PATH)/modules.load.system_dlkm))
-BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_SOURCE)/modules.vendor_blocklist.msm.sun
-BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
+# $(1): a module list in this tree, comments and blank lines ignored
+sm8750-module-list = $(strip $(shell sed 's/#.*$$//;/^$$/d' $(1)))
+
+# system_dlkm carries every GKI module common builds (the in-tree list), as
+# the GKI build does; modules.load.system_dlkm is what loads at boot. Some of
+# the rest are dependencies of loaded ones (pwrseq-core, netfs).
+BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(call sm8750-module-list,$(COMMON_PATH)/modules.load.system_dlkm)
+SYSTEM_KERNEL_MODULES := $(notdir $(call sm8750-module-list,$(SM8750_KERNEL_PLATFORM)/soc-repo/modules-lists/modules.list.gki.sun))
+
+BOARD_VENDOR_KERNEL_MODULES_LOAD := $(call sm8750-module-list,$(COMMON_PATH)/modules.load)
+BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(COMMON_PATH)/modules.blocklist.vendor_dlkm
+
 # qrtr-gunyah.ko is detected by depmod of build_utils.sh in kleaf
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := \
-    $(strip $(shell sed 's/#.*$$//;/^$$/d' $(COMMON_PATH)/modules.list.msm.sun)) \
+    $(call sm8750-module-list,$(COMMON_PATH)/modules.list.msm.sun) \
     qrtr-gunyah.ko
-BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery))
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(call sm8750-module-list,$(COMMON_PATH)/modules.load.recovery)
 BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
-SYSTEM_KERNEL_MODULES := \
-    $(BOARD_SYSTEM_KERNEL_MODULES_LOAD) \
-    $(strip $(shell sed 's/#.*$$//;/^$$/d' $(COMMON_PATH)/modules.kunit))
-
-TARGET_KERNEL_EXT_MODULE_ROOT := kernel/oneplus/sm8750-modules
-TARGET_KERNEL_EXT_MODULES := \
-    oplus/kernel/device_info/oplus_fpga/fpga_monitor:kbuild \
-    qcom/opensource/mmrm-driver \
-    qcom/opensource/mm-drivers/hw_fence \
-    qcom/opensource/mm-drivers/msm_ext_display \
-    qcom/opensource/mm-drivers/sync_fence \
-    qcom/opensource/audio-kernel \
-    qcom/opensource/securemsm-kernel \
-    qcom/opensource/synx-kernel \
-    qcom/opensource/camera-kernel \
-    qcom/opensource/data-kernel/drivers/smem-mailbox \
-    qcom/opensource/datarmnet-ext/mem \
-    qcom/opensource/dataipa/drivers/platform/msm \
-    qcom/opensource/datarmnet/core \
-    qcom/opensource/datarmnet-ext/aps \
-    qcom/opensource/datarmnet-ext/offload \
-    qcom/opensource/datarmnet-ext/perf \
-    qcom/opensource/datarmnet-ext/perf_tether \
-    qcom/opensource/datarmnet-ext/sch \
-    qcom/opensource/datarmnet-ext/shs \
-    qcom/opensource/datarmnet-ext/wlan \
-    qcom/opensource/display-drivers/msm \
-    qcom/opensource/dsp-kernel \
-    qcom/opensource/eva-kernel \
-    qcom/opensource/graphics-kernel \
-    qcom/opensource/spu-kernel \
-    qcom/opensource/video-driver \
-    qcom/opensource/wlan/platform \
-    qcom/opensource/wlan/qcacld-3.0/.kiwi_v2 \
-    qcom/opensource/wlan/qcacld-3.0/.peach_v2 \
-    qcom/opensource/wlan/qcacld-3.0/.wcn7750 \
-    qcom/opensource/bt-kernel
-
-TARGET_KERNEL_EXT_MODULES += \
-    oplus/hardware/radio/kernel/mdmfeature:kbuild \
-    oplus/kernel/camera:kbuild \
-    oplus/kernel/cpu/thermal:kbuild \
-    oplus/kernel/device_info/cs_press:kbuild \
-    oplus/kernel/device_info/magnetic_cover:kbuild \
-    oplus/kernel/device_info/pogo_keyboard:kbuild \
-    oplus/kernel/device_info/tri_state_key:kbuild \
-    oplus/kernel/dfr:kbuild \
-    oplus/kernel/network/oplus_network_oem_qmi:kbuild \
-    oplus/kernel/network/oplus_network_esim:kbuild \
-    oplus/kernel/network/oplus_network_sim_detect:kbuild \
-    oplus/kernel/network/oplus_rf_cable_monitor:kbuild \
-    oplus/kernel/nfc/oplus_nfc:kbuild \
-    oplus/kernel/nfc/thn31:kbuild \
-    oplus/kernel/touchpanel/oplus_touchscreen_v2/touch_custom:kbuild \
-    oplus/kernel/touchpanel/oplus_touchscreen_v2:kbuild \
-    oplus/kernel/touchpanel/synaptics_hbp:kbuild \
-    oplus/kernel/tp/hbp/hbp:kbuild \
-    oplus/secure/biometrics/fingerprints/bsp/uff/driver:kbuild \
-    oplus/secure/common/bsp/drivers/oplus_secure_common \
-    oplus/sensor/kernel/oplus_consumer_ir:kbuild \
-    oplus/sensor/kernel/qcom/sensor:kbuild \
-    nxp/opensource/driver
 
 # Platform
 BOARD_USES_QCOM_HARDWARE := true

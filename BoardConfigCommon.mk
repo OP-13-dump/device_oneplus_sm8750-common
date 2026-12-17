@@ -102,16 +102,48 @@ BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image
 
-# Kernel: android16-6.12, built inline from the kernel_platform layout of
+# Kernel: android16-6.12.
+# By default the ROM takes the kernel from device/oneplus/sm8750-kernel, a
+# prebuilt made by this same inline build (see extract.sh there). When the
+# kernel sources are present (vendorsetup.sh clones them on request), it is
+# built inline instead; SM8750_KERNEL_PREBUILT=true|false forces either.
+SM8750_KP := kernel/oneplus/sm8750-612
+SM8750_KERNEL_PLATFORM := $(SM8750_KP)/kernel_platform
+SM8750_MODULES := $(SM8750_KP)/vendor/oplus/sm8750-modules
+SM8750_KERNEL_DIR := device/oneplus/sm8750-kernel
+
+SM8750_KERNEL_PREBUILT ?= $(if $(wildcard $(SM8750_KERNEL_PLATFORM)/common/Makefile),false,true)
+
+# $(1): a module list in this tree, comments and blank lines ignored
+sm8750-module-list = $(strip $(shell sed 's/#.*$$//;/^$$/d' $(1)))
+
+ifeq ($(SM8750_KERNEL_PREBUILT),true)
+
+TARGET_KERNEL_VERSION := 6.12
+TARGET_PREBUILT_KERNEL := $(SM8750_KERNEL_DIR)/Image
+TARGET_PREBUILT_KERNEL_HEADERS := $(SM8750_KERNEL_DIR)/kernel-uapi-headers.tar.gz
+BOARD_PREBUILT_DTBIMAGE_DIR := $(SM8750_KERNEL_DIR)/dtbs
+BOARD_PREBUILT_DTBOIMAGE := $(SM8750_KERNEL_DIR)/dtbo.img
+
+# The modules were stripped and signed by the inline build; stripping them
+# again drops the signatures. vendor_ramdisk takes the recovery set, as
+# BOOT_KERNEL_MODULES does inline.
+BOARD_DO_NOT_STRIP_VENDOR_MODULES := true
+BOARD_DO_NOT_STRIP_VENDOR_RAMDISK_MODULES := true
+BOARD_DO_NOT_STRIP_RECOVERY_MODULES := true
+BOARD_SYSTEM_KERNEL_MODULES := $(wildcard $(SM8750_KERNEL_DIR)/system_dlkm/*.ko)
+BOARD_VENDOR_KERNEL_MODULES := $(wildcard $(SM8750_KERNEL_DIR)/modules/*.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := \
+    $(addprefix $(SM8750_KERNEL_DIR)/modules/,$(call sm8750-module-list,$(COMMON_PATH)/modules.load.recovery))
+
+else # !SM8750_KERNEL_PREBUILT
+
+# Built inline from the kernel_platform layout of
 # kernel_build_script 6.12 (cloned by vendorsetup.sh under SM8750_KP).
 # common is the GKI kernel; soc-repo, the Qualcomm drivers, joins its Kconfig
 # through KCONFIG_EXT_PREFIX and builds as one external module tree. The
 # sm8750-modules Kbuild files are generated from Kleaf's DDK build
 # (scripts/inline/gen_kbuild.py); modules.list keeps them in dependency order.
-SM8750_KP := kernel/oneplus/sm8750-612
-SM8750_KERNEL_PLATFORM := $(SM8750_KP)/kernel_platform
-SM8750_MODULES := $(SM8750_KP)/vendor/oplus/sm8750-modules
-
 TARGET_KERNEL_SOURCE := $(SM8750_KERNEL_PLATFORM)/common
 TARGET_KERNEL_CONFIG := \
     gki_defconfig \
@@ -150,15 +182,17 @@ TARGET_KERNEL_MODULES_EXCLUDE := \
     video.ko \
     virtio_block.ko
 
-# Kernel modules
-# $(1): a module list in this tree, comments and blank lines ignored
-sm8750-module-list = $(strip $(shell sed 's/#.*$$//;/^$$/d' $(1)))
+SYSTEM_KERNEL_MODULES := $(notdir $(call sm8750-module-list,$(SM8750_KERNEL_PLATFORM)/soc-repo/modules-lists/modules.list.gki.sun))
+BOOT_KERNEL_MODULES := $(call sm8750-module-list,$(COMMON_PATH)/modules.load.recovery)
 
+endif # SM8750_KERNEL_PREBUILT
+
+# Kernel modules
 # system_dlkm carries every GKI module common builds (the in-tree list), as
 # the GKI build does; modules.load.system_dlkm is what loads at boot. Some of
 # the rest are dependencies of loaded ones (pwrseq-core, netfs).
+# The module lists below are shared by both kernel paths.
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(call sm8750-module-list,$(COMMON_PATH)/modules.load.system_dlkm)
-SYSTEM_KERNEL_MODULES := $(notdir $(call sm8750-module-list,$(SM8750_KERNEL_PLATFORM)/soc-repo/modules-lists/modules.list.gki.sun))
 
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(call sm8750-module-list,$(COMMON_PATH)/modules.load)
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(COMMON_PATH)/modules.blocklist.vendor_dlkm
@@ -169,7 +203,6 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := \
     qrtr-gunyah.ko
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(call sm8750-module-list,$(COMMON_PATH)/modules.load.recovery)
-BOOT_KERNEL_MODULES := $(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD)
 
 # Platform
 BOARD_USES_QCOM_HARDWARE := true

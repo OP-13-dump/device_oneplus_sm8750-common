@@ -3,3 +3,8 @@ genfscon proc /sys/walt                                          u:object_r:proc
 # Torch
 genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pm8550@1:qcom,flash_led@ee00/leds/led:torch_0/brightness u:object_r:sysfs_torch:s0
 genfscon sysfs /devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-01/c42d000.qcom,spmi:qcom,pm8550@1:qcom,flash_led@ee00/leds/led:torch_1/brightness u:object_r:sysfs_torch:s0
+# Wakeup sources of USB host devices (USB-C earphones, hubs). dwc3 creates
+# the xhci device on each switch to host mode; it gets the first free .auto
+# id, 3 after arm-scmi.0, alarmtimer.1 and oem_qmi_client.2.
+genfscon sysfs /devices/platform/soc/a600000.ssusb/a600000.dwc3/xhci-hcd.3.auto/usb1/1-1/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a600000.ssusb/a600000.dwc3/xhci-hcd.3.auto/usb2/2-1/wakeup u:object_r:sysfs_wakeup:s0

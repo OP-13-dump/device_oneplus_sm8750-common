@@ -1,0 +1,2 @@
+# The USB HAL lists /sys/class/udc to find the gadget controller.
+allow vendor_hal_usb_qti sysfs_udc:dir r_dir_perms;

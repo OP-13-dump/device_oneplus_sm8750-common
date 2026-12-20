@@ -17,11 +17,13 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
       "Values": [
         "3532800",
+        "1785600",
         "1363200",
+        "1152000",
         "960000",
         "384000"
       ],
-      "DefaultIndex": 3,
+      "DefaultIndex": 5,
       "ResetOnInit": true
     },
     {
@@ -145,10 +147,11 @@
       "Values": [
         "50",
         "30",
+        "20",
         "10",
         "0"
       ],
-      "DefaultIndex": 3,
+      "DefaultIndex": 4,
       "ResetOnInit": true
     },
     {
@@ -324,9 +327,10 @@
       "Values": [
         "3187000",
         "1555000",
+        "1353000",
         "547000"
       ],
-      "DefaultIndex": 2,
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
@@ -335,9 +339,10 @@
       "Values": [
         "1066000",
         "600000",
+        "533000",
         "350000"
       ],
-      "DefaultIndex": 2,
+      "DefaultIndex": 3,
       "ResetOnInit": true
     },
     {
@@ -418,6 +423,7 @@
         "<AdpfConfig>:OTHER",
         "<AdpfConfig>:APP",
         "<AdpfConfig>:CHROME",
+        "<AdpfConfig>:SYSUI",
         "<AdpfConfig>:SYSTEM_UI"
       ],
       "Values": [
@@ -450,6 +456,26 @@
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Type": "MaskHint",
       "Value": "EXPENSIVE_RENDERING"
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Type": "MaskHint",
+      "Value": "COLD_LAUNCH"
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Type": "MaskHint",
+      "Value": "FLING"
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Type": "MaskHint",
+      "Value": "INSTALL"
+    },
+    {
+      "PowerHint": "SUSTAINED_PERFORMANCE",
+      "Type": "MaskHint",
+      "Value": "IME_OPEN"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
@@ -776,6 +802,41 @@
     },
     {
       "PowerHint": "LOW_POWER",
+      "Type": "MaskHint",
+      "Value": "INTERACTION_FLOORS"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Type": "MaskHint",
+      "Value": "DISPLAY_UPDATE_IMMINENT"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Type": "MaskHint",
+      "Value": "EXPENSIVE_RENDERING"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Type": "MaskHint",
+      "Value": "COLD_LAUNCH"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Type": "MaskHint",
+      "Value": "FLING"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Type": "MaskHint",
+      "Value": "INSTALL"
+    },
+    {
+      "PowerHint": "LOW_POWER",
+      "Type": "MaskHint",
+      "Value": "IME_OPEN"
+    },
+    {
+      "PowerHint": "LOW_POWER",
       "Node": "CPULittleClusterMaxFreq",
       "Duration": 0,
       "Value": "1785600"
@@ -857,6 +918,26 @@
     },
     {
       "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "EndHint",
+      "Value": "COLD_LAUNCH"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "EndHint",
+      "Value": "FLING"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "EndHint",
+      "Value": "INSTALL"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "EndHint",
+      "Value": "IME_OPEN"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
       "Type": "MaskHint",
       "Value": "INTERACTION"
     },
@@ -869,6 +950,26 @@
       "PowerHint": "DISPLAY_INACTIVE",
       "Type": "MaskHint",
       "Value": "EXPENSIVE_RENDERING"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "MaskHint",
+      "Value": "COLD_LAUNCH"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "MaskHint",
+      "Value": "FLING"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "MaskHint",
+      "Value": "INSTALL"
+    },
+    {
+      "PowerHint": "DISPLAY_INACTIVE",
+      "Type": "MaskHint",
+      "Value": "IME_OPEN"
     },
     {
       "PowerHint": "DISPLAY_INACTIVE",
@@ -972,6 +1073,26 @@
     },
     {
       "PowerHint": "DEVICE_IDLE",
+      "Type": "MaskHint",
+      "Value": "COLD_LAUNCH"
+    },
+    {
+      "PowerHint": "DEVICE_IDLE",
+      "Type": "MaskHint",
+      "Value": "FLING"
+    },
+    {
+      "PowerHint": "DEVICE_IDLE",
+      "Type": "MaskHint",
+      "Value": "INSTALL"
+    },
+    {
+      "PowerHint": "DEVICE_IDLE",
+      "Type": "MaskHint",
+      "Value": "IME_OPEN"
+    },
+    {
+      "PowerHint": "DEVICE_IDLE",
       "Node": "CPULittleClusterMaxFreq",
       "Duration": 0,
       "Value": "1363200"
@@ -1041,6 +1162,132 @@
       "Node": "PowerHALAudioState",
       "Duration": 0,
       "Value": "AUDIO_STREAMING_LOW_LATENCY"
+    },
+    {
+      "PowerHint": "COLD_LAUNCH",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 3000,
+      "Value": "1785600"
+    },
+    {
+      "PowerHint": "COLD_LAUNCH",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 3000,
+      "Value": "1689600"
+    },
+    {
+      "PowerHint": "COLD_LAUNCH",
+      "Node": "UclampTAMin",
+      "Duration": 3000,
+      "Value": "50"
+    },
+    {
+      "PowerHint": "COLD_LAUNCH",
+      "Node": "UclampTALatency",
+      "Duration": 3000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "COLD_LAUNCH",
+      "Node": "CPUBWMinFreq",
+      "Duration": 3000,
+      "Value": "3187000"
+    },
+    {
+      "PowerHint": "COLD_LAUNCH",
+      "Node": "LLCCBWMinFreq",
+      "Duration": 3000,
+      "Value": "1066000"
+    },
+    {
+      "PowerHint": "FLING",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 1000,
+      "Value": "1152000"
+    },
+    {
+      "PowerHint": "FLING",
+      "Node": "UclampTAMin",
+      "Duration": 1000,
+      "Value": "20"
+    },
+    {
+      "PowerHint": "FLING",
+      "Node": "UclampTALatency",
+      "Duration": 1000,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "FLING",
+      "Node": "CPUBWMinFreq",
+      "Duration": 1000,
+      "Value": "1353000"
+    },
+    {
+      "PowerHint": "FLING",
+      "Node": "LLCCBWMinFreq",
+      "Duration": 1000,
+      "Value": "533000"
+    },
+    {
+      "PowerHint": "INSTALL",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 10000,
+      "Value": "1785600"
+    },
+    {
+      "PowerHint": "INSTALL",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 10000,
+      "Value": "1689600"
+    },
+    {
+      "PowerHint": "INSTALL",
+      "Node": "CPUBWMinFreq",
+      "Duration": 10000,
+      "Value": "1555000"
+    },
+    {
+      "PowerHint": "INSTALL",
+      "Node": "LLCCBWMinFreq",
+      "Duration": 10000,
+      "Value": "600000"
+    },
+    {
+      "PowerHint": "IME_OPEN",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 500,
+      "Value": "1363200"
+    },
+    {
+      "PowerHint": "IME_OPEN",
+      "Node": "UclampTAMin",
+      "Duration": 500,
+      "Value": "30"
+    },
+    {
+      "PowerHint": "IME_OPEN",
+      "Node": "UclampTALatency",
+      "Duration": 500,
+      "Value": "1"
+    },
+    {
+      "PowerHint": "IME_OPEN",
+      "Node": "CPUBWMinFreq",
+      "Duration": 500,
+      "Value": "1555000"
+    },
+    {
+      "PowerHint": "IME_OPEN",
+      "Node": "LLCCBWMinFreq",
+      "Duration": 500,
+      "Value": "600000"
+    },
+    {
+      "PowerHint": "IME_OPEN",
+      "Node": "GPUMinFreq",
+      "Duration": 500,
+      "Value": "342000000"
     }
   ],
   "AdpfConfig": [
@@ -1155,10 +1402,10 @@
       "SamplingWindow_I": 0,
       "SamplingWindow_D": 1,
       "UclampMin_On": true,
-      "UclampMin_Init": 80,
+      "UclampMin_Init": 32,
       "UclampMin_LoadUp": 128,
-      "UclampMin_LoadReset": 128,
-      "UclampMin_High": 256,
+      "UclampMin_LoadReset": 32,
+      "UclampMin_High": 192,
       "UclampMin_Low": 0,
       "ReportingRateLimitNs": 166666660,
       "TargetTimeFactor": 1.0,

@@ -614,6 +614,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
+# ADPF
+PRODUCT_DEFAULT_PROPERTY_OVERRIDES += \
+    debug.hwui.target_cpu_time_percent=30 \
+    debug.hwui.use_hint_manager=true \
+    debug.sf.enable_adpf_cpu_hint=true
+
 # Dodge has no DRM idle_state node, so InteractionHandler falls back to a
 # timed INTERACTION hold. Pixel defaults (min 1400 / max 5650) keep the 8
 # Elite boosted for seconds after every tap. 200 ms covers a tap; 800 ms

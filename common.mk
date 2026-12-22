@@ -151,6 +151,8 @@ PRODUCT_PACKAGES += \
     android.hardware.boot-service.qti.recovery
 
 # Camera
+TARGET_BUILD_DEVICE_AS_WEBCAM := true
+
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.concurrent.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.concurrent.xml \
     frameworks/native/data/etc/android.hardware.camera.flash-autofocus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.flash-autofocus.xml \
@@ -254,6 +256,14 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
 
+# Keep the OPLUS AI Unit search provider out of Settings search
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/sysconfig/sysconfig-aiunit.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/sysconfig-aiunit.xml
+
+# Linker config
+PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
+    $(LOCAL_PATH)/configs/linker.config.json
+
 # HWUI
 TARGET_USES_VULKAN := true
 
@@ -267,6 +277,8 @@ endif
 
 # IR
 ifneq ($(TARGET_IS_TABLET),true)
+$(call inherit-product-if-exists, vendor/oneplus/ir/config.mk)
+
 PRODUCT_PACKAGES += \
     android.hardware.ir-service.oplus
 
@@ -701,6 +713,20 @@ PRODUCT_PACKAGES += \
 # Verified Boot
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml
+
+# Vibrator
+ifneq ($(TARGET_IS_TABLET),true)
+ifneq ($(TARGET_USES_OPLUS_VIBRATOR_BLOBS),true)
+PRODUCT_PACKAGES += \
+    vendor.qti.hardware.vibrator.service.oplus_sm8750
+endif
+
+PRODUCT_PACKAGES += \
+    HapticsPolicy.xml
+
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
+endif
 
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \

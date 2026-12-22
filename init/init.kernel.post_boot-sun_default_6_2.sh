@@ -49,40 +49,23 @@ if [ -d /proc/sys/walt ]; then
 	# configure maximum frequency when CPUs are partially halted
 	echo 2147483647 > /proc/sys/walt/sched_max_freq_partial_halt
 
-	# Core control parameters for gold
-	echo 4 > /sys/devices/system/cpu/cpu0/core_ctl/min_cpus
-	echo 60 > /sys/devices/system/cpu/cpu0/core_ctl/busy_up_thres
-	echo 30 > /sys/devices/system/cpu/cpu0/core_ctl/busy_down_thres
-	echo 100 > /sys/devices/system/cpu/cpu0/core_ctl/offline_delay_ms
-	echo 6 > /sys/devices/system/cpu/cpu0/core_ctl/task_thres
-	echo 0 0 1 1 0 0 > /sys/devices/system/cpu/cpu0/core_ctl/not_preferred
-	echo 0xFF > /sys/devices/system/cpu/cpu0/core_ctl/nrrun_cpu_mask
-	echo 0x00 > /sys/devices/system/cpu/cpu0/core_ctl/nrrun_cpu_misfit_mask
-	echo 0x00 > /sys/devices/system/cpu/cpu0/core_ctl/assist_cpu_mask
-	echo 0x00 > /sys/devices/system/cpu/cpu0/core_ctl/assist_cpu_misfit_mask
-
-	# Core control parameters for gold+
-	echo 0 > /sys/devices/system/cpu/cpu6/core_ctl/min_cpus
-	echo 60 > /sys/devices/system/cpu/cpu6/core_ctl/busy_up_thres
-	echo 30 > /sys/devices/system/cpu/cpu6/core_ctl/busy_down_thres
-	echo 100 > /sys/devices/system/cpu/cpu6/core_ctl/offline_delay_ms
-	echo 2 > /sys/devices/system/cpu/cpu6/core_ctl/task_thres
-	echo 0 0 > /sys/devices/system/cpu/cpu6/core_ctl/not_preferred
-	echo 0xC0 > /sys/devices/system/cpu/cpu6/core_ctl/nrrun_cpu_mask
-	echo 0x3F > /sys/devices/system/cpu/cpu6/core_ctl/nrrun_cpu_misfit_mask
-	echo 0x00 > /sys/devices/system/cpu/cpu6/core_ctl/assist_cpu_mask
-	echo 0x3F > /sys/devices/system/cpu/cpu6/core_ctl/assist_cpu_misfit_mask
-
-	echo 1 > /sys/devices/system/cpu/cpu0/core_ctl/enable
-	echo 1 > /sys/devices/system/cpu/cpu6/core_ctl/enable
+	# Disable core_ctl pausing: libperfmgr drives uclamp/ADPF directly and
+	# pausing cpu2-3 removes half of the surfaceflinger (2-5) cpuset while
+	# pausing primes (cpu6-7) adds wake latency on UI bursts.
+	echo 6 > /sys/devices/system/cpu/cpu0/core_ctl/min_cpus
+	echo 2 > /sys/devices/system/cpu/cpu6/core_ctl/min_cpus
+	echo 0 > /sys/devices/system/cpu/cpu0/core_ctl/enable
+	echo 0 > /sys/devices/system/cpu/cpu6/core_ctl/enable
 
 	# Configure Single Boost Thread
 	echo 0 > /proc/sys/walt/sched_sbt_delay_windows
 	echo 0x00 > /proc/sys/walt/sched_sbt_pause_cpus
 
 	# Setting b.L scheduler parameters
-	echo 95 > /proc/sys/walt/sched_upmigrate
-	echo 85 > /proc/sys/walt/sched_downmigrate
+	echo 85 > /proc/sys/walt/sched_upmigrate
+	echo 75 > /proc/sys/walt/sched_downmigrate
+	echo 0 > /proc/sys/walt/sched_min_task_util_for_uclamp
+	echo 0 > /proc/sys/walt/sched_min_task_util_for_boost
 
 	# By setting group upmigrate/downmigrate to 0, colocation is disabled.
 	echo 0 > /proc/sys/walt/sched_group_downmigrate
@@ -137,32 +120,33 @@ if [ -d /proc/sys/walt ]; then
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 	echo "walt" > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
 
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy6/walt/down_rate_limit_us
-	echo 0 > /sys/devices/system/cpu/cpufreq/policy6/walt/up_rate_limit_us
+	echo 20000 > /sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us
+	echo 500 > /sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us
+	echo 10000 > /sys/devices/system/cpu/cpufreq/policy6/walt/down_rate_limit_us
+	echo 500 > /sys/devices/system/cpu/cpufreq/policy6/walt/up_rate_limit_us
 
 	echo 1 > /sys/devices/system/cpu/cpufreq/policy0/walt/pl
 	echo 1 > /sys/devices/system/cpu/cpufreq/policy6/walt/pl
 
-	# 1344000/2380800 are not sun OPPs. Cluster0 1363 is the real step
-	# the old 1344 was clamping to (launcher drawer needs it). Primes
-	# stay at 1690 so scroll does not sit at ~2.2 GHz.
+	echo 80 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_load
+	echo 85 > /sys/devices/system/cpu/cpufreq/policy6/walt/hispeed_load
+
 	if [ $rev == "1.0" ] || [ $rev == "1.1" ]; then
 		echo 787200 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
 		echo 902400 > /sys/devices/system/cpu/cpufreq/policy6/walt/rtg_boost_freq
-		echo 1363200 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
-		echo 1689600 > /sys/devices/system/cpu/cpufreq/policy6/walt/hispeed_freq
+		echo 1785600 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
+		echo 1958400 > /sys/devices/system/cpu/cpufreq/policy6/walt/hispeed_freq
 	else
 		echo 787200 > /sys/devices/system/cpu/cpufreq/policy0/walt/rtg_boost_freq
 		echo 902400 > /sys/devices/system/cpu/cpufreq/policy6/walt/rtg_boost_freq
-		echo 1363200 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
-		echo 1689600 > /sys/devices/system/cpu/cpufreq/policy6/walt/hispeed_freq
+		echo 1785600 > /sys/devices/system/cpu/cpufreq/policy0/walt/hispeed_freq
+		echo 1958400 > /sys/devices/system/cpu/cpufreq/policy6/walt/hispeed_freq
 	fi
 else
 	echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
 	echo "schedutil" > /sys/devices/system/cpu/cpufreq/policy6/scaling_governor
-	echo 1 > /proc/sys/kernel/sched_pelt_multiplier
+	echo 500 > /sys/devices/system/cpu/cpufreq/policy0/schedutil/rate_limit_us
+	echo 500 > /sys/devices/system/cpu/cpufreq/policy6/schedutil/rate_limit_us
 fi
 
 # 537600/844800 are not OPPs on sun (kernel clamps to 556800/1017600).
@@ -175,8 +159,9 @@ else
 	echo 1017600 > /sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq
 fi
 
-# Reset the RT boost, which is 1024 (max) by default.
-echo 0 > /proc/sys/kernel/sched_util_clamp_min_rt_default
+# Give RT threads (SurfaceFlinger, RenderEngine, crtc_commit) a modest
+# initial uclamp floor instead of 0 (384 MHz wakeup) or 1024 (max).
+echo 128 > /proc/sys/kernel/sched_util_clamp_min_rt_default
 
 # cpuset parameters
 echo 0-2 > /dev/cpuset/background/cpus

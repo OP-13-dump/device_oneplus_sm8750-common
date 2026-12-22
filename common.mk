@@ -761,13 +761,7 @@ PRODUCT_PACKAGES += \
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/oneplus/sm8750-common/sm8750-common-vendor.mk)
-<<<<<<< HEAD
-=======
-
-# Oplus camera extension.
-PRODUCT_PACKAGES += camera_extension.ko
 
 # Google Cross-Device Services
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/sysconfig/cds-feature-support.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/cds-feature-support.xml
->>>>>>> e7b7a07 (sm8750-common: Declare Google Cross-Device Services support)

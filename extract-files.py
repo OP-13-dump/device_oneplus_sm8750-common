@@ -80,6 +80,7 @@ lib_fixups: lib_fixups_user_type = {
     ): lib_fixup_vendor_suffix,
     (
         'libdolbyottcameracontrol',
+        'vendor.oplus.hardware.olck_ca-V1-ndk',
         'vendor.oplus.hardware.subsys_radio-V2-ndk',
     ): lib_fixup_odm_suffix,
 }
@@ -105,8 +106,12 @@ blob_fixups: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     'odm/lib64/libqti-radio-service.so': blob_fixup()
+        .replace_needed('vendor.oplus.hardware.olck_ca-V1-ndk.so', 'vendor.oplus.hardware.olck_ca-V1-ndk_odm.so')
         .replace_needed('vendor.oplus.hardware.subsys_radio-V2-ndk.so', 'vendor.oplus.hardware.subsys_radio-V2-ndk_odm.so'),
-    'odm/lib64/vendor.oplus.hardware.subsys_radio-V2-ndk_odm.so': blob_fixup().fix_soname(),
+    (
+        'odm/lib64/vendor.oplus.hardware.olck_ca-V1-ndk_odm.so',
+        'odm/lib64/vendor.oplus.hardware.subsys_radio-V2-ndk_odm.so',
+    ): blob_fixup().fix_soname(),
     'odm/etc/init/init.network.rc': blob_fixup()
         .regex_replace(r'/\* (Huo\.Chen@SYSTEM\.RF, 2024/09/06, Add for ICC) \*/', r'# \1'),
     'product/etc/sysconfig/com.android.hotwordenrollment.common.util.xml': blob_fixup()

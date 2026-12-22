@@ -60,6 +60,8 @@ PRODUCT_PACKAGES += \
     xbl_config_arb_check
 
 # Audio
+$(call soong_config_set_bool,qtiaudio,prebuilt_audio_hal,true)
+
 PRODUCT_PACKAGES += \
     audio.bluetooth.default \
     audio.r_submix.default \

@@ -20,6 +20,7 @@ from extract_utils.main import (
 namespace_imports = [
     'device/oneplus/sm8750-common',
     'hardware/oplus',
+    'hardware/qcom-caf/sm8750',
     'hardware/qcom/wlan/qcwcn',
     'vendor/qcom/common/system/av',
     'vendor/qcom/common/system/display',

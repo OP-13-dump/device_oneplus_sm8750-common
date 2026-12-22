@@ -363,7 +363,6 @@ vendor/lib64/libkernelmanager.so
 vendor/lib64/libllvm-glnext.so
 vendor/lib64/libllvm-qcom.so
 vendor/lib64/libllvm-qgl.so
-vendor/lib64/libmapperutils.so
 
 # Graphics (Adreno firmware)
 vendor/firmware/gen70900_aqe.fw

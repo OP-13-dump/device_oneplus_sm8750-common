@@ -1,5 +1,5 @@
 ## All proprietary files from this list, unless pinned and noted otherwise,
-## are from OnePlus 13 (CPH2649_17.0.1.202(EX01)).
+## are from OnePlus 13 (CPH2653_17.0.1.202(EX01)).
 
 # ACDBs
 vendor/etc/acdbdata/nn_vad_models/fai__3.0.0_0.0__eai_4.2_enpuv5.pmd
@@ -486,7 +486,7 @@ vendor/lib64/libqc2audio_base.so|22c0752daa39c47c74b6cd25e0846345385278a6
 vendor/lib64/libqc2audio_basecodec.so|1c1916a31b9fdcb175ad438d97d1f78ec30354a4
 vendor/lib64/libqc2audio_core.so|0664946ca3765767a067bd701bdaf251a7c51ee0
 vendor/lib64/libqc2audio_hooks.so|62c3cb182b33a832b4fce2ce9f226324f3b7e138
-vendor/lib64/libqc2audio_hwaudiocodec.so|fb331358408524d3d4a9ead14c30bbaa739d3815
+vendor/lib64/libqc2audio_hwaudiocodec.so|e0226cabd95e952860b3b21097e8e25af6878803
 vendor/lib64/libqc2audio_platform.so|990d6d6d811465cbb6456066439ef4027a8ee4bf
 vendor/lib64/libqc2audio_swaudiocodec.so|82ff7b3e09fb5b6528d3f023b464d8a278c49d49
 vendor/lib64/libqc2audio_utils.so|0a45543758347103c498fa3759d8e061e1cf1de8
@@ -576,9 +576,6 @@ vendor/lib64/libperipheral_client.so
 # Performance
 vendor/bin/hw/vendor.qti.hardware.perf2-hal-service
 vendor/bin/hw/vendor.qti.hardware.servicetrackeraidl-service
-# Pinned to CPH2649_17.0.0.102(EX01)
-vendor/bin/qsap_qapeservice|b3c3147fd74d17b79ceea35078005833244fedc4
-vendor/etc/init/vendor.qsap.qapeservice.rc|3f3230102529b8f29726c4c93ed0d8b68e845c6e
 vendor/etc/init/vendor.qti.hardware.perf2-hal-service.rc
 vendor/etc/init/vendor.qti.hardware.servicetrackeraidl-service.rc
 vendor/etc/lm/AppClassifierFeature.xml
@@ -608,8 +605,6 @@ vendor/etc/perf/targetresourceconfigs.xml
 vendor/etc/perf/targetsysnodesconfigs.xml
 vendor/etc/perf/testcommonresourceconfigs.xml
 vendor/etc/perf/testtargetresourceconfigs.xml
-# Pinned to CPH2649_17.0.0.102(EX01)
-vendor/etc/seccomp_policy/qsap_qapeservice.policy|aeeddb708bbd2364026418402e9c9a285dccc305
 vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.servicetrackeraidl-service.xml

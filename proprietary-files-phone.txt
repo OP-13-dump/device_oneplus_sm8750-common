@@ -311,7 +311,7 @@ odm/lib64/librfapis.so
 odm/lib64/libsml.so
 odm/lib64/libsubsys-utils.so
 odm/lib64/libvasapi.so
-odm/lib64/vendor.oplus.hardware.olck_ca-V1-ndk.so
+odm/lib64/vendor.oplus.hardware.olck_ca-V1-ndk.so:odm/lib64/vendor.oplus.hardware.olck_ca-V1-ndk_odm.so
 odm/lib64/vendor.oplus.hardware.subsys_radio-V2-ndk.so:odm/lib64/vendor.oplus.hardware.subsys_radio-V2-ndk_odm.so
 system_ext/app/QtiTelephonyService/QtiTelephonyService.apk
 vendor/bin/hw/qcrilNrd

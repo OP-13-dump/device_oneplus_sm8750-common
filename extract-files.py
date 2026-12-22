@@ -42,6 +42,7 @@ def lib_fixup_odm_suffix(lib: str, partition: str, *args, **kwargs):
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
+        'com.qualcomm.qti.dpm.api@1.0',
         'vendor.qti.ImsRtpService-V1-ndk',
         'vendor.qti.data.factoryservice-V1-ndk',
         'vendor.qti.data.mwqemaidlservice-V1-ndk',

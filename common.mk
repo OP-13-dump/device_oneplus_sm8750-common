@@ -580,7 +580,7 @@ PRODUCT_PACKAGES += \
 
 ifneq ($(TARGET_IS_TABLET),true)
 PRODUCT_PACKAGES += \
-    FrameworksResTargetPhone \
+    FrameworksResTargetPhone
 endif
 
 # Partitions

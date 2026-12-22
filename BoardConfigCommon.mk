@@ -154,13 +154,13 @@ TARGET_KERNEL_CONFIG := \
 # BINDGEN must be a plain path (Kconfig checks it with command -v); make
 # exports LIBCLANG_PATH from its command line, so bindgen loads this clang's
 # libclang rather than the host's.
-TARGET_KERNEL_CLANG_VERSION := r563880
-# Recursive: BUILD_TOP is only set later, by vendor/lineage BoardConfigKernel.mk.
+TARGET_KERNEL_CLANG_VERSION := r584948
+# Recursive: BUILD_TOP is only set later, by vendor/neoteric BoardConfigKernel.mk.
 TARGET_KERNEL_ADDITIONAL_FLAGS = \
     KCONFIG_EXT_PREFIX=../soc-repo/ \
     KBUILD_INTREE_MODULES_LIST=$(BUILD_TOP)/$(SM8750_KERNEL_PLATFORM)/soc-repo/modules-lists/modules.list.gki.sun \
     KCFLAGS=-D__ANDROID_COMMON_KERNEL__ \
-    RUSTC=$(BUILD_TOP)/prebuilts/rust/linux-x86/1.88.0/bin/rustc \
+    RUSTC=$(BUILD_TOP)/prebuilts/rust-toolchain/linux-x86/$(RUST_AOSP_PREBUILTS_VERSION)/bin/rustc \
     BINDGEN=$(BUILD_TOP)/prebuilts/clang-tools/linux-x86/bin/bindgen \
     LIBCLANG_PATH=$(BUILD_TOP)/prebuilts/clang/host/linux-x86/clang-$(TARGET_KERNEL_CLANG_VERSION)/lib
 

@@ -9,7 +9,6 @@ audio.offload.video=true
 persist.vendor.audio.fluence.voicecall=true
 persist.vendor.audio.spf_restart=true
 ro.af.client_heap_size_kbyte=7168
-ro.audio.asyncdump.support=1
 ro.audio.flinger_standbytime_ms=1000
 ro.audio.monitorRotation=1
 ro.audio.spatializer_enabled=true

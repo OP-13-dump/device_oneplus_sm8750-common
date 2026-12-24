@@ -551,12 +551,6 @@
       "Value": "533000"
     },
     {
-      "PowerHint": "INTERACTION_FLOORS",
-      "Node": "GPUMinFreq",
-      "Duration": 200,
-      "Value": "342000000"
-    },
-    {
       "PowerHint": "INTERACTIVE",
       "Node": "CPULittleClusterUpRateLimit",
       "Duration": 0,
@@ -1248,12 +1242,6 @@
       "Node": "LLCCBWMinFreq",
       "Duration": 500,
       "Value": "600000"
-    },
-    {
-      "PowerHint": "IME_OPEN",
-      "Node": "GPUMinFreq",
-      "Duration": 500,
-      "Value": "342000000"
     }
   ],
   "AdpfConfig": [

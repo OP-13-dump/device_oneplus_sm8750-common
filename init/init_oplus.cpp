@@ -38,7 +38,7 @@ const std::unordered_map<int, std::string> kRegionMap = {
  * than once should be set in a typical init script (e.g. init.oplus.hw.rc)
  * after the original property has been set.
  */
-void vendor_process_bootenv() {
+void vendor_load_properties() {
     std::string buf;
     if (!GetKernelCmdline(kCmdlineRegion, &buf)) {
         LOG(ERROR) << kCmdlineRegion << " not found in /proc/cmdline";

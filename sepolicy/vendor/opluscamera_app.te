@@ -1,0 +1,2 @@
+# Allow OPlus Camera to find the QTI offline camera service for deferred capture processing.
+allow opluscamera_app vendor_hal_offlinecamera_service:service_manager find;

@@ -1,0 +1,2 @@
+# PowerHintSession reads the supported refresh rates from DisplayConfig.
+hal_client_domain(hal_power_default, hal_graphics_composer)

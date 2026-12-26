@@ -24,6 +24,9 @@ TARGET_PROVIDES_QTI_PERF_BLOBS := true
 TARGET_USE_AIDL_QTI_BT_AUDIO := true
 PRODUCT_CHECK_PREBUILT_MAX_PAGE_SIZE := false
 
+# Always use Scudo for memory allocator (prebuilts like libdolbyclstc expect zeroed heap)
+PRODUCT_USE_SCUDO := true
+
 ifneq ($(TARGET_IS_TABLET),true)
 TARGET_COMMON_QTI_COMPONENTS += \
     telephony

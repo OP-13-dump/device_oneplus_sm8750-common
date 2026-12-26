@@ -271,6 +271,11 @@ include hardware/oplus/sepolicy/qti/SEPolicy.mk
 SEPOLICY_PATH := $(QCOM_SEPOLICY_PATH)
 include $(COMMON_PATH)/sepolicy/SEPolicy.mk
 
+# Graphics
+SOONG_CONFIG_NAMESPACES += libui
+SOONG_CONFIG_libui += legacy_graphicbuffer_abi
+SOONG_CONFIG_libui_legacy_graphicbuffer_abi := true
+
 # UFS
 SOONG_CONFIG_NAMESPACES += ufsbsg
 SOONG_CONFIG_ufsbsg += ufsframework

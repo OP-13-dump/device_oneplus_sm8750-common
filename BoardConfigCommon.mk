@@ -276,6 +276,9 @@ SOONG_CONFIG_NAMESPACES += libui
 SOONG_CONFIG_libui += legacy_graphicbuffer_abi
 SOONG_CONFIG_libui_legacy_graphicbuffer_abi := true
 
+# Power
+TARGET_POWERHAL_MODE_EXT_LIB := power-ext-oplus
+
 # UFS
 SOONG_CONFIG_NAMESPACES += ufsbsg
 SOONG_CONFIG_ufsbsg += ufsframework

@@ -80,6 +80,7 @@ BOARD_BOOTCONFIG := \
     androidboot.vendor.qspa=true
 
 BOARD_KERNEL_CMDLINE := \
+    binder.impl=rust \
     console=ttynull \
     log_buf_len=2M \
     nohugevmalloc \

@@ -1,4 +1,5 @@
 # _COMMON_GKI_MODULES_LIST
+rust_binder.ko
 virtio_blk.ko
 btbcm.ko
 btqca.ko

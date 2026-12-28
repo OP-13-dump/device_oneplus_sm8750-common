@@ -66,6 +66,11 @@ on early-init
     export MEMTAG_OPTIONS off
 
 on init
+    # Keep memory reclaim and compaction off the prime cores
+    mkdir /dev/cpuset/kswapd-like
+    write /dev/cpuset/kswapd-like/cpus 0-5
+    write /dev/cpuset/kswapd-like/mems 0
+
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
     symlink /dev/block/platform/soc/${ro.boot.bootdevice} /dev/block/bootdevice
     chown system system /sys/devices/platform/soc/1d84000.ufshc/auto_hibern8

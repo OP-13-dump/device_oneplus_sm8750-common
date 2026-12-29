@@ -105,6 +105,11 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/seccomp_policy/gnss@2.0-qsap-location.policy': blob_fixup()
         .add_line_if_missing('sched_get_priority_min: 1')
         .add_line_if_missing('sched_get_priority_max: 1'),
+    'vendor/etc/init/hw/init.qti.kernel.rc': blob_fixup()
+        .regex_replace(
+            r'(service kernel-post-boot .*\n(?:    .*\n)*?    group root system wakelock graphics)\n',
+            r'\1 readproc\n',
+        ),
     (
         'vendor/lib64/libVoiceSdk.so',
         'vendor/lib64/libcapiv2uvvendor.so',

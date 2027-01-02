@@ -93,12 +93,12 @@ BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_IMAGE_NAME := Image
 
-# Kernel: android16-6.12.
+# Kernel: android17-6.18.
 # By default the ROM takes the kernel from device/oneplus/sm8750-kernel, a
 # prebuilt made by this same inline build (see extract.sh there). When the
 # kernel sources are present (vendorsetup.sh clones them on request), it is
 # built inline instead; SM8750_KERNEL_PREBUILT=true|false forces either.
-SM8750_KP := kernel/oneplus/sm8750-612
+SM8750_KP := kernel/oneplus/sm8750-618
 SM8750_KERNEL_PLATFORM := $(SM8750_KP)/kernel_platform
 SM8750_MODULES := $(SM8750_KP)/vendor/oplus/sm8750-modules
 SM8750_KERNEL_DIR := device/oneplus/sm8750-kernel
@@ -110,7 +110,7 @@ sm8750-module-list = $(strip $(shell sed 's/#.*$$//;/^$$/d' $(1)))
 
 ifeq ($(SM8750_KERNEL_PREBUILT),true)
 
-TARGET_KERNEL_VERSION := 6.12
+TARGET_KERNEL_VERSION := 6.18
 TARGET_PREBUILT_KERNEL := $(SM8750_KERNEL_DIR)/Image
 TARGET_PREBUILT_KERNEL_HEADERS := $(SM8750_KERNEL_DIR)/kernel-uapi-headers.tar.gz
 BOARD_PREBUILT_DTBIMAGE_DIR := $(SM8750_KERNEL_DIR)/dtbs
@@ -155,10 +155,28 @@ TARGET_KERNEL_ADDITIONAL_FLAGS = \
     LIBCLANG_PATH=$(BUILD_TOP)/prebuilts/clang/host/linux-x86/clang-$(TARGET_KERNEL_CLANG_VERSION)/lib
 
 TARGET_KERNEL_EXT_MODULE_ROOT := $(SM8750_KP)
+# soc-repo and oplus/{boot,ufs_oplus_dbg} have a mutual symbol dependency
+# (oplus_bsp_boot_projectinfo -> qcom_smem_get; msm_memshare/ufs-qcom ->
+# oplusboot/ufs-oplus-dbg). Build soc-repo once to emit its Module.symvers,
+# build those three oplus packages, then re-run soc-repo (2s relink) with
+# strict modpost and real CRCs before building the rest of sm8750-modules.
+SM8750_EARLY_MODULES := \
+    oplus/kernel/boot \
+    oplus/kernel/device_info/device_info \
+    oplus/kernel/storage/storage_feature_in_module/common/ufs_oplus_dbg
 TARGET_KERNEL_EXT_MODULES := \
     kernel_platform/soc-repo:kbuild \
+    $(addprefix vendor/oplus/sm8750-modules/,$(addsuffix :kbuild,$(SM8750_EARLY_MODULES))) \
+    kernel_platform/soc-repo:kbuild \
     $(addprefix vendor/oplus/sm8750-modules/,$(addsuffix :kbuild, \
-        $(shell sed 's/#.*$$//;/^$$/d' $(SM8750_MODULES)/scripts/inline/modules.list)))
+        $(filter-out $(SM8750_EARLY_MODULES),$(shell sed 's/#.*$$//;/^$$/d' $(SM8750_MODULES)/scripts/inline/modules.list))))
+
+# Match the Kleaf module names expected by modules.load.
+TARGET_MODULE_ALIASES := \
+    cpu_mpam_drv.ko:cpu_mpam.ko \
+    mpam_drv.ko:mpam.ko \
+    msm_performance_drv.ko:msm_performance.ko \
+    slc_mpam_drv.ko:slc_mpam.ko
 
 # Built, but not shipped:
 # - qti-battery-charger and video export the same symbols as oplus_chg_v2 and
@@ -167,7 +185,9 @@ TARGET_KERNEL_EXT_MODULES := \
 #   battery). The ROM uses neither.
 # - qcom_smmu_v2_v3_dispatcher and virtio_block: soc-repo builds them, Kleaf
 #   does not ship them.
+# - oplus_mdmrst: dropped on 6.18 (remoteproc modem reset reason removed).
 TARGET_KERNEL_MODULES_EXCLUDE := \
+    oplus_mdmrst.ko \
     qcom_smmu_v2_v3_dispatcher.ko \
     qti-battery-charger.ko \
     video.ko \
@@ -188,10 +208,8 @@ BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(call sm8750-module-list,$(COMMON_PATH)/mod
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(call sm8750-module-list,$(COMMON_PATH)/modules.load)
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(COMMON_PATH)/modules.blocklist.vendor_dlkm
 
-# qrtr-gunyah.ko is detected by depmod of build_utils.sh in kleaf
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := \
-    $(call sm8750-module-list,$(COMMON_PATH)/modules.list.msm.sun) \
-    qrtr-gunyah.ko
+    $(call sm8750-module-list,$(COMMON_PATH)/modules.list.msm.sun)
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(call sm8750-module-list,$(COMMON_PATH)/modules.load.recovery)
 

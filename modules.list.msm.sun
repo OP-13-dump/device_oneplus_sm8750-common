@@ -1,5 +1,4 @@
-# SPDX-License-Identifier: GPL-2.0-only
-# Copyright (c) 2023-2024, Qualcomm Innovation Center, Inc. All rights reserved.
+qcom_dynamic_ramoops.ko
 arm_smmu.ko
 gic_intr_routing.ko
 iommu-logger.ko
@@ -26,18 +25,13 @@ pinctrl-msm.ko
 pinctrl-sun.ko
 qti_thermal_vendor_hooks.ko
 qcom_tsens.ko
-deferred-free-helper.ko
 qcom_dma_heaps.ko
 qcom_iommu_util.ko
 qcom-reboot-reason.ko
 qcom-scm.ko
-qcom_dynamic_ramoops.ko
-tmecom-intf.ko
-gh_mem_notifier.ko
 clk-dummy.ko
 cmd-db.ko
 qcom_rpmh.ko
-icc-clk.ko
 clk-qcom.ko
 qcom_cpu_vendor_hooks.ko
 sched-walt.ko
@@ -109,6 +103,15 @@ boot_mode.ko
 bootloader_log.ko
 oplus_charger_present.ko
 bcl_pmic5.ko
-oplus_mdmrst.ko
 olc.ko
 kernel_fb.ko
+qrtr-gunyah.ko
+deferred-free-helper.ko
+icc-clk.ko
+tmecom-intf.ko
+gh_ctrl.ko
+gh_irq_lend.ko
+gh_mem_notifier.ko
+gh_panic_notifier.ko
+gh_rm_booster.ko
+gunyah_trace.ko
